@@ -7,672 +7,805 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary-dark: #070d1e;
-            --primary-slate: #1e293b;
-            --accent: #2563eb;
-            --accent-glow: #00d2f0;
-            --accent-hover: #1d4ed8;
-            --bg-main: #f8fafc;
-            --surface-white: #ffffff;
-            --card-border: #e2e8f0;
-            --card-border-glow: rgba(0, 210, 240, 0.45);
-            --text-main: #0b1329;
-            --text-muted: #64748b;
-            --shadow-soft: 0 10px 30px -5px rgba(11, 19, 41, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.16);
-            --glow-cyan: 0 0 25px rgba(0, 210, 240, 0.28);
-            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --brand-navy: #070c38;
+            --brand-purple: #6a0dad;
+            --brand-violet: #9b00e8;
+            --brand-blue: #0066cc;
+            --brand-cyan: #0099ff;
+            --brand-gradient: linear-gradient(90deg, #7b00d4 0%, #9b00e8 30%, #0066cc 75%, #0099ff 100%);
+            --bg-white: #ffffff;
+            --bg-soft: #f5f5f7;
+            --bg-light-tint: #f8f7ff;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        
-        body { 
-            background-color: var(--bg-main); 
-            color: var(--text-main); 
-            line-height: 1.6; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        .page-bg-mesh {
+        /* 1. STICKY CLEAN HEADER (Matches Main Site) */
+        header {
             position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            background: 
-                radial-gradient(circle at 15% 15%, rgba(0, 210, 240, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 65%, rgba(37, 99, 235, 0.09) 0%, transparent 50%),
-                linear-gradient(180deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.8);
         }
 
-        .page-bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(ellipse at 50% 30%, #000 60%, transparent 95%);
-            -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 60%, transparent 95%);
-        }
-
-        .digital-status-strip {
-            background: linear-gradient(90deg, #070d1e 0%, #0f1c3f 100%);
-            color: #94a3b8;
-            font-size: 11.5px;
-            font-family: 'JetBrains Mono', monospace;
-            padding: 7px 24px;
+        .nav-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0, 210, 240, 0.3);
-            position: relative;
-            z-index: 1001;
         }
-        .status-pulse {
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo-img {
+            height: 64px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .brand-logo-img {
+            transform: scale(1.04);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--brand-navy);
+            font-size: 14px;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: #38bdf8;
-            font-weight: 700;
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            transition: all 0.25s;
         }
-        .status-pulse::before {
+
+        .back-btn:hover {
+            border-color: var(--brand-purple);
+            color: var(--brand-purple);
+        }
+
+        .nav-cta-pill {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(106, 13, 173, 0.28);
+            transition: all 0.25s;
+        }
+
+        .nav-cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 153, 255, 0.35);
+        }
+
+        /* 2. FULL-WIDTH ENTERPRISE HERO */
+        .hero-section {
+            position: relative;
+            margin-top: 84px;
+            background: linear-gradient(135deg, #070c38 0%, #1d1157 55%, #004e92 100%);
+            color: #ffffff;
+            padding: 96px 32px 130px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
             content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(125deg, rgba(0, 153, 255, 0.14) 0px, rgba(0, 153, 255, 0.14) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(55deg, rgba(155, 0, 232, 0.12) 0px, rgba(155, 0, 232, 0.12) 1px, transparent 1px, transparent 24px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-dot {
             width: 8px;
             height: 8px;
-            background: #00d2f0;
+            background: #10b981;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00d2f0;
-            animation: pulseDot 1.8s infinite;
-        }
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGreen 1.8s infinite;
         }
 
-        header { 
-            background: rgba(255, 255, 255, 0.88); 
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
-            border-bottom: 1px solid rgba(226, 232, 240, 0.9); 
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-        }
-        .nav-container { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            max-width: 1240px; 
-            margin: 0 auto; 
-            padding: 14px 24px; 
-        }
-        
-        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .brand-logo-icon { 
-            width: 44px; 
-            height: 44px; 
-            background: linear-gradient(135deg, #070d1e, #2563eb); 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            color: #ffffff;
-            font-size: 19px;
-            box-shadow: 0 0 16px rgba(37, 99, 235, 0.4), inset 0 0 10px rgba(0, 210, 240, 0.3);
-            border: 1px solid rgba(0, 210, 240, 0.5);
-            transition: var(--transition);
-        }
-        .logo-wrapper:hover .brand-logo-icon { transform: rotate(-5deg) scale(1.05); box-shadow: 0 0 22px rgba(0, 210, 240, 0.6); }
-
-        .logo-title { font-size: 21px; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.5px; }
-        .logo-title span { color: var(--accent); }
-        .logo-subtitle { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
-
-        .back-btn { 
-            text-decoration: none; 
-            color: var(--primary-dark); 
-            padding: 9px 22px; 
-            font-weight: 700; 
-            font-size: 13.5px; 
-            border-radius: 50px; 
-            background: #ffffff; 
-            border: 1.5px solid var(--card-border); 
-            transition: var(--transition); 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            box-shadow: var(--shadow-soft);
-        }
-        .back-btn:hover { 
-            border-color: var(--accent-glow); 
-            color: var(--accent); 
-            transform: translateY(-2px); 
-            box-shadow: 0 4px 18px rgba(0, 210, 240, 0.25);
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 0.7; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
 
-        .hero { 
-            padding: 80px 24px 60px; 
-            max-width: 1240px;
-            margin: 0 auto;
-            text-align: center;
-            animation: textFadeUp 0.8s ease-out forwards;
-        }
-        
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 20px;
-            background: #ffffff;
-            border: 1.5px solid rgba(0, 210, 240, 0.4);
-            border-radius: 50px;
-            color: var(--accent);
-            font-size: 12.5px;
-            font-weight: 800;
+        .hero-inner h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.12;
+            max-width: 860px;
+            letter-spacing: -1.2px;
             margin-bottom: 22px;
-            box-shadow: 0 0 20px rgba(0, 210, 240, 0.2);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .hero-badge i { color: #00d2f0; }
-
-        .hero h1 { 
-            font-size: 50px; 
-            font-weight: 800; 
-            line-height: 1.25; 
-            margin-bottom: 20px; 
-            color: var(--primary-dark); 
-            letter-spacing: -1.5px; 
         }
 
         .typewriter-text {
-            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+            background: linear-gradient(90deg, #c084fc 0%, #38bdf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            border-right: 3px solid var(--accent-glow);
-            padding-right: 5px;
+            border-right: 3px solid #38bdf8;
+            padding-right: 6px;
             animation: blinkCursor 0.75s infinite;
         }
 
-        .hero p { 
-            font-size: 17.5px; 
-            color: var(--text-muted); 
-            margin-bottom: 36px; 
-            max-width: 750px; 
-            margin-left: auto; 
-            margin-right: auto; 
-            font-weight: 500; 
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #38bdf8; }
         }
 
-        .info-container { 
-            max-width: 1240px; 
-            margin: 0 auto 80px; 
-            padding: 0 24px; 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 50px; 
-            align-items: center; 
+        .hero-inner p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 680px;
+            line-height: 1.65;
+            margin-bottom: 32px;
         }
-        .info-text {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid var(--card-border);
-            box-shadow: var(--shadow-soft);
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 24px;
+            max-width: 780px;
+        }
+
+        .hero-metrics span {
+            color: #7dd3fc;
+            font-weight: 700;
+        }
+
+        /* 3. FLOATING PILL SUB-NAV BAR */
+        .floating-subnav-wrapper {
             position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            margin-top: -32px;
+            padding: 0 16px;
         }
-        .info-text::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            border-radius: 24px 24px 0 0;
-            background: linear-gradient(90deg, #2563eb, #00d2f0);
+
+        .floating-subnav {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(7, 12, 56, 0.12);
         }
-        .info-text h2 { 
-            font-size: 34px; 
-            font-weight: 800; 
-            color: var(--primary-dark); 
-            margin-bottom: 18px; 
-            line-height: 1.25; 
-            letter-spacing: -0.5px;
+
+        .floating-subnav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: all 0.25s;
         }
-        .info-text h2 span { 
-            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+
+        .floating-subnav a:hover,
+        .floating-subnav a.active {
+            background: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        /* 4. SPLIT EDITORIAL INFO SECTION */
+        .overview-section {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 96px 32px;
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--brand-purple);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .editorial-text h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.8vw, 44px);
+            font-weight: 500;
+            line-height: 1.18;
+            color: var(--brand-navy);
+            letter-spacing: -0.8px;
+            margin-bottom: 20px;
+        }
+
+        .editorial-text h2 span {
+            background: var(--brand-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .info-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; line-height: 1.7; }
-        
-        .info-image-wrapper { 
-            position: relative; 
-            border-radius: 24px; 
-            overflow: hidden; 
-            box-shadow: 0 20px 40px -10px rgba(11, 19, 41, 0.12), var(--glow-cyan); 
-            border: 2px solid rgba(0, 210, 240, 0.4); 
-            height: 390px; 
-            background: linear-gradient(135deg, #070d1e, #1e293b);
-        }
-        .info-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
-        .info-image-wrapper:hover img { transform: scale(1.05); }
 
-        .services-section { padding: 40px 24px 90px; max-width: 1240px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 55px; }
-        .section-title h2 { font-size: 36px; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; letter-spacing: -0.5px; }
-        .section-title p { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-
-        .services-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 28px; 
+        .editorial-text p {
+            font-size: 16px;
+            color: var(--text-body);
+            line-height: 1.75;
+            margin-bottom: 16px;
         }
 
-        .service-card { 
-            background: var(--surface-white); 
-            border: 1px solid var(--card-border); 
-            border-radius: 20px; 
+        .editorial-media img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(7, 12, 56, 0.1);
+        }
+
+        /* 5. CUSTOMIZED INSURANCE PORTFOLIO PRODUCTS (3-Column Clean Enterprise) */
+        .modules-section {
+            background: var(--bg-soft);
+            padding: 96px 32px;
+        }
+
+        .modules-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 52px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 500;
+            color: var(--brand-navy);
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-body);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .module-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
             overflow: hidden;
-            transition: var(--transition);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            box-shadow: var(--shadow-soft);
-            position: relative;
-        }
-        .service-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            border: 1.5px solid transparent;
-            pointer-events: none;
-            transition: var(--transition);
-        }
-        .service-card:hover { 
-            transform: translateY(-8px); 
-            box-shadow: 0 20px 40px -10px rgba(0, 210, 240, 0.22);
-        }
-        .service-card:hover::after {
-            border-color: rgba(0, 210, 240, 0.6);
         }
 
-        .card-image-box {
-            position: relative;
-            width: 100%;
-            height: 185px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #070d1e, #1e293b);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(7, 12, 56, 0.1);
         }
-        .card-image-box img {
+
+        .module-media {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #070c38;
+        }
+
+        .module-media img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease-out;
-        }
-        .service-card:hover .card-image-box img {
-            transform: scale(1.08);
         }
 
-        .icon-badge {
+        .module-badge {
             position: absolute;
-            bottom: -20px;
-            left: 24px;
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #070d1e, #1e293b);
-            color: #00d2f0;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 0 16px rgba(0, 210, 240, 0.4);
-            border: 2px solid #ffffff;
-            transition: var(--transition);
-            z-index: 2;
-        }
-        .service-card:hover .icon-badge {
-            background: linear-gradient(135deg, #2563eb, #00d2f0);
+            top: 16px;
+            left: 16px;
+            background: var(--brand-navy);
             color: #ffffff;
-            transform: rotate(-6deg) scale(1.08);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
-        .card-body {
-            padding: 34px 24px 28px;
+        .module-body {
+            padding: 28px 24px;
+            flex-grow: 1;
+        }
+
+        .module-body h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .module-body > p {
+            font-size: 14.5px;
+            color: var(--text-body);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .service-checklist {
+            list-style: none;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
+            gap: 10px;
         }
 
-        .service-card h3 { font-size: 20px; color: var(--primary-dark); margin-bottom: 12px; font-weight: 700; transition: var(--transition); }
-        .service-card:hover h3 { color: var(--accent); }
-        .service-card p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
-
-        .service-checklist { list-style: none; margin-bottom: 10px; }
-        .service-checklist li { position: relative; padding-left: 24px; margin-bottom: 10px; color: var(--primary-dark); font-size: 13.5px; font-weight: 600; }
-        .service-checklist li i { position: absolute; left: 0; top: 3px; color: #00d2f0; font-size: 14px; text-shadow: 0 0 8px rgba(0, 210, 240, 0.5); }
-
-        .process-section { 
-            background: #ffffff; 
-            border-top: 1px solid var(--card-border); 
-            border-bottom: 1px solid var(--card-border); 
-            padding: 90px 24px; 
-            position: relative;
+        .service-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--brand-navy);
+            font-weight: 500;
         }
-        .process-container { max-width: 1240px; margin: 0 auto; }
-        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
-        
-        .process-item { 
-            background: var(--bg-main); 
-            border: 1px solid var(--card-border); 
-            border-radius: 18px; 
-            padding: 32px 24px; 
-            text-align: left; 
-            transition: var(--transition); 
+
+        .service-checklist li i {
+            color: var(--brand-cyan);
+            margin-top: 4px;
+        }
+
+        /* 6. WATERMARK + 4 STRATEGIC BENEFITS */
+        .process-section {
+            padding: 96px 32px;
             position: relative;
             overflow: hidden;
         }
-        .process-item::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2563eb, #00d2f0);
-            opacity: 0;
-            transition: var(--transition);
-        }
-        .process-item:hover { 
-            background: #ffffff; 
-            border-color: rgba(0, 210, 240, 0.5); 
-            transform: translateY(-6px); 
-            box-shadow: 0 15px 35px -5px rgba(0, 210, 240, 0.2); 
-        }
-        .process-item:hover::before { opacity: 1; }
-        
-        .process-badge-icon { 
-            width: 52px; 
-            height: 52px; 
-            background: #ffffff; 
-            border: 1.5px solid var(--card-border); 
-            border-radius: 14px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 20px; 
-            color: var(--accent); 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04); 
-            margin-bottom: 20px; 
-            transition: var(--transition);
-        }
-        .process-item:hover .process-badge-icon {
-            background: linear-gradient(135deg, #070d1e, #2563eb);
-            color: #00d2f0;
-            border-color: #00d2f0;
-            box-shadow: 0 0 16px rgba(0, 210, 240, 0.4);
-            transform: scale(1.08);
-        }
 
-        .process-item h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--primary-dark); }
-        .process-item p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
-
-        .cta-section { padding: 80px 24px; max-width: 1240px; margin: 0 auto; }
-        .cta-card-container { 
-            background: #ffffff; 
-            padding: 56px 40px; 
-            border-radius: 28px; 
-            border: 1.5px solid rgba(0, 210, 240, 0.35); 
-            box-shadow: 0 25px 50px -12px rgba(11, 19, 41, 0.1), var(--glow-cyan);
-            position: relative;
-            overflow: hidden;
+        .watermark-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(64px, 13vw, 165px);
+            font-weight: 700;
+            color: rgba(7, 12, 56, 0.04);
+            line-height: 0.9;
             text-align: center;
-        }
-        .cta-card-container::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #070d1e, #2563eb, #00d2f0);
+            margin-bottom: -24px;
+            user-select: none;
+            letter-spacing: -4px;
         }
 
-        .cta-card-container h3 { font-size: 32px; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px; letter-spacing: -0.5px; }
-        .cta-card-container p { font-size: 16px; color: var(--text-muted); max-width: 650px; margin: 0 auto 32px; font-weight: 500; }
+        .process-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
 
-        .btn-cta-action {
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .process-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .process-item:hover {
+            border-color: var(--brand-purple);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(106, 13, 173, 0.1);
+        }
+
+        .process-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .process-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .process-item p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        /* 7. FULL-WIDTH ACCENT CTA BANNER */
+        .cta-banner {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 72px 32px;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-inner h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cta-inner p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+        }
+
+        .btn-banner-white {
+            background: #ffffff;
+            color: var(--brand-navy);
+            padding: 15px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            padding: 16px 42px;
-            border-radius: 50px;
-            font-size: 15.5px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #070d1e, #2563eb);
-            color: #ffffff;
-            text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 0 20px rgba(0, 210, 240, 0.3);
-            border: 1px solid rgba(0, 210, 240, 0.4);
-        }
-        .btn-cta-action:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5), 0 0 25px rgba(0, 210, 240, 0.6);
-            background: linear-gradient(135deg, #2563eb, #00d2f0);
-            color: #070d1e;
+            transition: transform 0.25s;
         }
 
-        footer { 
-            background: #070d1e; 
-            color: #94a3b8; 
-            text-align: center; 
-            padding: 36px 24px; 
-            font-size: 14px; 
-            border-top: 1px solid rgba(0, 210, 240, 0.2);
+        .btn-banner-white:hover {
+            transform: translateY(-2px);
         }
 
-        @keyframes textFadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* 8. EDITORIAL FOOTER */
+        footer {
+            background: #ffffff;
+            padding: 56px 32px 32px;
+            max-width: 1360px;
+            margin: 0 auto;
         }
-        @keyframes blinkCursor {
-            0%, 100% { border-color: transparent; }
-            50% { border-color: var(--accent-glow); }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--brand-navy);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         @media (max-width: 1024px) {
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .process-grid { grid-template-columns: repeat(2, 1fr); }
-            .info-container { grid-template-columns: 1fr; gap: 40px; }
-            .info-image-wrapper { height: 320px; }
+            .editorial-grid,
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 640px) {
-            .digital-status-strip { display: none; }
-            .hero h1 { font-size: 34px; }
-            .services-grid { grid-template-columns: 1fr; }
+            .brand-logo-img { height: 48px; }
+            .nav-cta-pill { display: none; }
             .process-grid { grid-template-columns: 1fr; }
-            .cta-card-container { padding: 36px 20px; }
-            .cta-card-container h3 { font-size: 24px; }
-            .btn-cta-action { width: 100%; }
+            .hero-section { padding: 72px 24px 100px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="page-bg-mesh"></div>
-    <div class="page-bg-grid"></div>
-
-    <!-- Live Telemetry Status Strip -->
-    <div class="digital-status-strip">
-        <span class="status-pulse">IRDAI COMPLIANT HEALTH ADVISORY ENGINE ONLINE</span>
-        <span>CASHLESS NETWORK: 12,500+ HOSPITALS NATIONWIDE</span>
-    </div>
-
-    <!-- Header Navigation -->
+    <!-- 1. CLEAN STICKY HEADER WITH LOGO ONLY -->
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-wrapper">
-                <div class="brand-logo-icon">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                </div>
-                <div>
-                    <div class="logo-title">RN <span>Health Advisory</span></div>
-                    <div class="logo-subtitle">Insurance Advisory Division</div>
-                </div>
+                <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" class="brand-logo-img">
             </a>
-            
-            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+                <a href="index.html#contact" class="nav-cta-pill">Book Free Consultation</a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">
-            <i class="fa-solid fa-shield-halved"></i> IRDAI ALIGNED INSURANCE ADVISORY
-        </div>
-        <h1>Shield Your Family & Wealth <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
-        <p>Get data-backed, optimal health insurance consultations tailored to secure your medical emergencies without liquidating your lifelong investments.</p>
-    </section>
-
-    <!-- Split-Screen Info Section -->
-    <section class="info-container">
-        <div class="info-text">
-            <h2>Why Expert Health Insurance Consultation <span>Matters?</span></h2>
-            <p>Medical inflation is rising aggressively year over year. A single unplanned critical hospitalization can wipe out entire domestic savings if your insurance portfolio lacks optimal policy parameters.</p>
-            <p>At RN Consultancy, we don't just sell general plans. We comprehensively map your household demographic metrics, audit pre-existing medical risks, decode hidden room-rent sublimits, and design an impenetrable security structure for your healthcare logistics.</p>
-        </div>
-        <div class="info-image-wrapper">
-            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop" alt="Doctor providing healthcare consulting support">
-        </div>
-    </section>
-
-    <!-- Services Grid Section -->
-    <section class="services-section">
-        <div class="section-title">
-            <h2>Customized Insurance Portfolio Products</h2>
-            <p>Explore comprehensive protection covers structured for every stage of your life.</p>
-        </div>
-        
-        <div class="services-grid">
-            <!-- Module 1: Family Floater Plans -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=600&auto=format&fit=crop" alt="Family Health Protection">
-                    <div class="icon-badge"><i class="fa-solid fa-user-group"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Family Floater Plans</h3>
-                    <p>A single centralized high sum-insured umbrella cover architecture providing equal claim privileges to all dependents inside your household.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Single consolidated premium structure</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Automated sum insured restoration on exhaustion</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Covers self, spouse, children, and dependent parents</li>
-                    </ul>
-                </div>
+    <!-- 2. FULL-WIDTH ENTERPRISE HERO -->
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span>
+                IRDAI COMPLIANT HEALTH ADVISORY ENGINE ONLINE
             </div>
-
-            <!-- Module 2: Critical Illness Super Covers -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop" alt="Critical Illness Coverage">
-                    <div class="icon-badge"><i class="fa-solid fa-shield-virus"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Critical Illness Super Covers</h3>
-                    <p>High-end survival payout structures engineered to execute instant lump-sum monetary support upon detection of major life-threatening conditions.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Instant payout independent of hospital bills</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Shields family income during long treatment recoveries</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Covers stroke, tumors, and major cardiac events</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Module 3: Senior Citizen Protection -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1581579438747-1dc8d1e2724a?q=80&w=600&auto=format&fit=crop" alt="Senior Citizen Healthcare Protection">
-                    <div class="icon-badge"><i class="fa-solid fa-wheelchair"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Senior Citizen Protection</h3>
-                    <p>Meticulously calculated medical structures custom-built for elderly members to secure comprehensive advanced old-age clinical procedures.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Relaxed pre-policy waiting period frameworks</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Massive network of localized multi-specialty hospitals</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Includes advanced day-care and AYUSH procedures</li>
-                    </ul>
-                </div>
+            <h1>Shield Your Family &amp; Wealth <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
+            <p>Get data-backed, optimal health insurance consultations tailored to secure your medical emergencies without liquidating your lifelong investments.</p>
+            <div class="hero-metrics">
+                <div>ADVISORY: <span>IRDAI ALIGNED</span></div>
+                <div>CASHLESS NETWORK: <span>12,500+ HOSPITALS</span></div>
+                <div>TAX BENEFIT: <span>SECTION 80D ELIGIBLE</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Strategic Advantages Framework -->
-    <section class="process-section">
-        <div class="process-container">
-            <div class="section-title">
+    <!-- 3. FLOATING PILL SUB-NAV -->
+    <div class="floating-subnav-wrapper">
+        <nav class="floating-subnav">
+            <a href="#overview" class="active">Why it matters</a>
+            <a href="#plans">Insurance Plans</a>
+            <a href="#benefits">Strategic Benefits</a>
+            <a href="index.html#contact">Free Consultation</a>
+        </nav>
+    </div>
+
+    <!-- 4. SPLIT EDITORIAL OVERVIEW -->
+    <section id="overview" class="overview-section">
+        <div class="editorial-grid">
+            <div class="editorial-text">
+                <div class="eyebrow">// INSURANCE ADVISORY DIVISION</div>
+                <h2>Why Expert Health Insurance Consultation <span>Matters?</span></h2>
+                <p>Medical inflation is rising aggressively year over year. A single unplanned critical hospitalization can wipe out entire domestic savings if your insurance portfolio lacks optimal policy parameters.</p>
+                <p>At RN Consultancy, we don't just sell general plans. We comprehensively map your household demographic metrics, audit pre-existing medical risks, decode hidden room-rent sublimits, and design an impenetrable security structure for your healthcare logistics.</p>
+            </div>
+            <div class="editorial-media">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=800&auto=format&fit=crop" alt="Doctor providing healthcare consulting support">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CUSTOMIZED INSURANCE PORTFOLIO PRODUCTS -->
+    <section id="plans" class="modules-section">
+        <div class="modules-inner">
+            <div class="section-header">
+                <div class="eyebrow">// CUSTOMIZED INSURANCE PORTFOLIO</div>
+                <h2>Protection covers for every stage of life</h2>
+                <p>Explore comprehensive protection covers structured to safeguard your family and finances.</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Module 1: Family Floater Plans -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=600&auto=format&fit=crop" alt="Family Health Protection">
+                        <div class="module-badge">FAMILY FLOATER</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Family Floater Plans</h3>
+                        <p>A single centralized high sum-insured umbrella cover architecture providing equal claim privileges to all dependents inside your household.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Single consolidated premium structure</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Automated sum insured restoration on exhaustion</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Covers self, spouse, children, and dependent parents</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2: Critical Illness Super Covers -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=600&auto=format&fit=crop" alt="Critical Illness Coverage">
+                        <div class="module-badge">CRITICAL ILLNESS</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Critical Illness Super Covers</h3>
+                        <p>High-end survival payout structures engineered to execute instant lump-sum monetary support upon detection of major life-threatening conditions.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Instant payout independent of hospital bills</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Shields family income during long treatment recoveries</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Covers stroke, tumors, and major cardiac events</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3: Senior Citizen Protection -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d1e2724a?q=80&w=600&auto=format&fit=crop" alt="Senior Citizen Healthcare Protection">
+                        <div class="module-badge">SENIOR CITIZEN</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Senior Citizen Protection</h3>
+                        <p>Meticulously calculated medical structures custom-built for elderly members to secure comprehensive advanced old-age clinical procedures.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Relaxed pre-policy waiting period frameworks</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Massive network of localized multi-specialty hospitals</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Includes advanced day-care and AYUSH procedures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WATERMARK + 4 STRATEGIC BENEFITS -->
+    <section id="benefits" class="process-section">
+        <div class="watermark-heading">Health Shield</div>
+        <div class="process-inner">
+            <div class="section-header" style="margin-bottom: 24px;">
                 <h2>Elaborated Strategic Benefits</h2>
                 <p>Crucial policy dynamics decoded comprehensively by our advisory division.</p>
             </div>
-            
+
             <div class="process-grid">
-                <!-- Benefit 1 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-truck-medical"></i></div>
-                    <h4>1. Cashless Hospitalization</h4>
+                    <div class="process-num">01</div>
+                    <h4>Cashless Hospitalization</h4>
                     <p>Walk paperless into thousands of network hospitals. Our advisors ensure hassle-free instant authorization so your focus stays on treatment.</p>
                 </div>
 
-                <!-- Benefit 2 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-arrows-rotate"></i></div>
-                    <h4>2. Unlimited Restoration</h4>
+                    <div class="process-num">02</div>
+                    <h4>Unlimited Restoration</h4>
                     <p>If multiple family members require hospitalization in the same year, automated restoration replenishes 100% of the sum insured instantly.</p>
                 </div>
 
-                <!-- Benefit 3 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-percent"></i></div>
-                    <h4>3. NCB Multipliers</h4>
+                    <div class="process-num">03</div>
+                    <h4>NCB Multipliers</h4>
                     <p>Earn compounding rewards for claim-free years. Enjoy 50% to 100% expansion of your policy sum insured without premium inflation.</p>
                 </div>
 
-                <!-- Benefit 4 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-coins"></i></div>
-                    <h4>4. Section 80D Tax Rebate</h4>
+                    <div class="process-num">04</div>
+                    <h4>Section 80D Tax Rebate</h4>
                     <p>Secure tax savings annually under Section 80D, protecting up to ₹25,000 for self/family and up to ₹50,000 for senior dependent parents.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- High Conversion Call To Action -->
-    <section class="cta-section">
-        <div class="cta-card-container">
-            <h3>Confused Between Complex Insurance Portals?</h3>
-            <p>Don't select a generic policy blindly. Let RN Consultancy run an algorithmic risk calculation to guide you to the perfect health insurance infrastructure.</p>
-            <a href="index.html#contact" class="btn-cta-action">
+    <!-- 7. HIGH CONVERSION CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-inner">
+            <div>
+                <h3>Confused Between Complex Insurance Portals?</h3>
+                <p>Don't select a generic policy blindly. Let RN Consultancy run an algorithmic risk calculation to guide you to the perfect health insurance infrastructure.</p>
+            </div>
+            <a href="index.html#contact" class="btn-banner-white">
                 Book Free Consultation <i class="fa-solid fa-user-doctor"></i>
             </a>
         </div>
     </section>
 
+    <!-- 8. FOOTER -->
     <footer>
-        <p>&copy; 2026 RN Consultancy | Insurance Advisory Division. All Security Rights Reserved.</p>
-        <p style="margin-top: 4px; font-size: 12px; opacity: 0.8;">Designed & Developed by Hitesh Kolhe (RN Consultancy)</p>
+        <div class="footer-top">
+            <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" style="height: 54px; width: auto;">
+            <div class="footer-tagline">Consult • Comply • Innovate</div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RN Consultancy | Insurance Advisory Division. All Security Rights Reserved.</span>
+            <span>Designed &amp; Developed by Hitesh Kolhe (RN Consultancy)</span>
+        </div>
     </footer>
 
     <script>
+        // Typewriter Animation
         const animatedWords = ["Cashless Network Authorization", "100% Automated Policy Restoration", "Tax Relief Under Section 80D"];
         let wordIdx = 0, charIdx = 0, isDeletingWord = false;
         const targetElement = document.getElementById("typewriterTarget");
@@ -689,19 +822,25 @@
             }
 
             let typeSpeed = isDeletingWord ? 40 : 80;
-
             if (!isDeletingWord && charIdx === currentWord.length) {
-                typeSpeed = 1800; 
+                typeSpeed = 1800;
                 isDeletingWord = true;
             } else if (isDeletingWord && charIdx === 0) {
                 isDeletingWord = false;
                 wordIdx = (wordIdx + 1) % animatedWords.length;
-                typeSpeed = 400; 
+                typeSpeed = 400;
             }
-
             setTimeout(typeLoop, typeSpeed);
         }
         document.addEventListener("DOMContentLoaded", typeLoop);
+
+        // Floating subnav active state
+        document.querySelectorAll('.floating-subnav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.floating-subnav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>
