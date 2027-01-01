@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects &amp; Products | RN Consultancy</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-navy: #070c38;
+            --brand-purple: #6a0dad;
+            --brand-violet: #9b00e8;
+            --brand-blue: #0066cc;
+            --brand-cyan: #0099ff;
+            --brand-gradient: linear-gradient(90deg, #7b00d4 0%, #9b00e8 30%, #0066cc 75%, #0099ff 100%);
+            --bg-white: #ffffff;
+            --bg-soft: #f5f5f7;
+            --bg-light-tint: #f8f7ff;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 1. STICKY CLEAN HEADER (Matches Main Site) */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.8);
+        }
+
+        .nav-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo-img {
+            height: 64px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .brand-logo-img {
+            transform: scale(1.04);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--brand-navy);
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            transition: all 0.25s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--brand-purple);
+            color: var(--brand-purple);
+        }
+
+        .nav-cta-pill {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(106, 13, 173, 0.28);
+            transition: all 0.25s;
+        }
+
+        .nav-cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 153, 255, 0.35);
+        }
+
+        /* 2. FULL-WIDTH ENTERPRISE HERO */
+        .hero-section {
+            position: relative;
+            margin-top: 84px;
+            background: linear-gradient(135deg, #070c38 0%, #1d1157 55%, #004e92 100%);
+            color: #ffffff;
+            padding: 96px 32px 130px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(125deg, rgba(0, 153, 255, 0.14) 0px, rgba(0, 153, 255, 0.14) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(55deg, rgba(155, 0, 232, 0.12) 0px, rgba(155, 0, 232, 0.12) 1px, transparent 1px, transparent 24px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGreen 1.8s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 0.7; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .hero-inner h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.12;
+            max-width: 860px;
+            letter-spacing: -1.2px;
+            margin-bottom: 22px;
+        }
+
+        .typewriter-text {
+            background: linear-gradient(90deg, #c084fc 0%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-right: 3px solid #38bdf8;
+            padding-right: 6px;
+            animation: blinkCursor 0.75s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #38bdf8; }
+        }
+
+        .hero-inner p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 680px;
+            line-height: 1.65;
+            margin-bottom: 32px;
+        }
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 24px;
+            max-width: 820px;
+        }
+
+        .hero-metrics span {
+            color: #7dd3fc;
+            font-weight: 700;
+        }
+
+        /* 3. FLOATING PILL SUB-NAV BAR */
+        .floating-subnav-wrapper {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            margin-top: -32px;
+            padding: 0 16px;
+        }
+
+        .floating-subnav {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(7, 12, 56, 0.12);
+        }
+
+        .floating-subnav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: all 0.25s;
+        }
+
+        .floating-subnav a:hover,
+        .floating-subnav a.active {
+            background: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        /* 4. FEATURED PROJECTS SHOWCASE */
+        .projects-section {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 96px 32px;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--brand-purple);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 56px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 500;
+            color: var(--brand-navy);
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-body);
+        }
+
+        /* Alternating Case Study Cards */
+        .project-case {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 56px;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 22px;
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-case:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 50px rgba(7, 12, 56, 0.08);
+            border-color: rgba(106, 13, 173, 0.3);
+        }
+
+        .project-case.reverse {
+            grid-template-columns: 1fr 1.05fr;
+        }
+
+        .project-case.reverse .project-visual {
+            order: 2;
+        }
+
+        .project-visual {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--brand-navy);
+        }
+
+        .mockup-bar {
+            background: #f8fafc;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot-r { background: #ef4444; }
+        .dot-y { background: #fbbf24; }
+        .dot-g { background: #10b981; }
+
+        .mockup-label {
+            margin-left: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .project-visual img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .project-case:hover .project-visual img {
+            transform: scale(1.04);
+        }
+
+        .project-platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--brand-purple);
+            background: var(--bg-light-tint);
+            border: 1px solid rgba(106, 13, 173, 0.25);
+            padding: 6px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .project-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 6px;
+        }
+
+        .project-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 2.8vw, 34px);
+            font-weight: 600;
+            color: var(--brand-navy);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .project-content > p {
+            font-size: 15.5px;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .project-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .project-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14.5px;
+            color: var(--brand-navy);
+            font-weight: 500;
+        }
+
+        .project-features li i {
+            color: var(--brand-cyan);
+            margin-top: 4px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-pill {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.25s;
+        }
+
+        .btn-primary-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-pill {
+            border: 1px solid var(--border-color);
+            color: var(--brand-navy);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+
+        .btn-outline-pill:hover {
+            border-color: var(--brand-purple);
+            color: var(--brand-purple);
+        }
+
+        /* 5. WATERMARK SECTION */
+        .highlights-section {
+            background: var(--bg-soft);
+            padding: 96px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watermark-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(64px, 13vw, 165px);
+            font-weight: 700;
+            color: rgba(7, 12, 56, 0.04);
+            line-height: 0.9;
+            text-align: center;
+            margin-bottom: -24px;
+            user-select: none;
+            letter-spacing: -4px;
+        }
+
+        .highlights-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .highlight-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 26px;
+        }
+
+        .highlight-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            font-size: 14.5px;
+            color: var(--text-body);
+        }
+
+        /* 6. FULL-WIDTH CTA BANNER */
+        .cta-banner {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 72px 32px;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-inner h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cta-inner p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+        }
+
+        .btn-banner-white {
+            background: #ffffff;
+            color: var(--brand-navy);
+            padding: 15px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.25s;
+        }
+
+        .btn-banner-white:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 7. EDITORIAL FOOTER */
+        footer {
+            background: #ffffff;
+            padding: 56px 32px 32px;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--brand-navy);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .project-case,
+            .project-case.reverse {
+                grid-template-columns: 1fr;
+                padding: 28px;
+                gap: 32px;
+            }
+            .project-case.reverse .project-visual {
+                order: 0;
+            }
+            .highlights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .brand-logo-img { height: 48px; }
+            .nav-cta-pill { display: none; }
+            .hero-section { padding: 72px 24px 100px; }
+            .projects-section { padding: 64px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. CLEAN STICKY HEADER WITH LOGO ONLY -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-wrapper">
+                <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" class="brand-logo-img">
+            </a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+                <a href="index.html#contact" class="nav-cta-pill">Request Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. FULL-WIDTH ENTERPRISE HERO -->
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span>
+                RN CONSULTANCY • IN-HOUSE SOFTWARE &amp; PRODUCTS
+            </div>
+            <h1>Real Software Built For <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
+            <p>Explore the practical desktop, web, and mobile applications engineered by RN Consultancy to automate statutory PF compliance and simplify business billing.</p>
+            <div class="hero-metrics">
+                <div>FLAGSHIP PRODUCTS: <span>2 LIVE SOLUTIONS</span></div>
+                <div>PLATFORMS: <span>DESKTOP, WEB &amp; MOBILE</span></div>
+                <div>FOCUS: <span>COMPLIANCE &amp; BILLING AUTOMATION</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FLOATING PILL SUB-NAV -->
+    <div class="floating-subnav-wrapper">
+        <nav class="floating-subnav">
+            <a href="#projects" class="active">All Projects</a>
+            <a href="#pf-challan">PF Challan App</a>
+            <a href="#rn-bill">RN Bill App</a>
+            <a href="index.html#contact">Request Demo</a>
+        </nav>
+    </div>
+
+    <!-- 4. FEATURED PROJECTS -->
+    <section id="projects" class="projects-section">
+        <div class="section-header">
+            <div class="eyebrow">// FEATURED PROJECTS</div>
+            <h2>Built to solve real business workflows</h2>
+            <p>Every tool we build is designed for speed, accuracy, and effortless daily use by businesses and compliance teams.</p>
+        </div>
+
+        <!-- Project 1: PF Challan Desktop Web Application -->
+        <article id="pf-challan" class="project-case">
+            <div class="project-visual">
+                <div class="mockup-bar">
+                    <span class="dot dot-r"></span>
+                    <span class="dot dot-y"></span>
+                    <span class="dot dot-g"></span>
+                    <span class="mockup-label">PF Challan Desktop Web App</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=900&auto=format&fit=crop" alt="PF Challan Desktop Web Application">
+            </div>
+
+            <div class="project-content">
+                <div class="project-num">PROJECT 01</div>
+                <div class="project-platform-badge"><i class="fa-solid fa-desktop"></i> Desktop Web Application</div>
+                <h3>PF Challan Desktop Web Application</h3>
+                <p>A dedicated desktop web application designed to streamline Provident Fund (PF) monthly calculations, ECR file preparation, and error-free challan workflows for establishments and consultants.</p>
+                <ul class="project-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Automated monthly PF contribution &amp; wage calculations</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Quick ECR &amp; challan data preparation with validation checks</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Organized employee records, UAN tracking &amp; report exports</li>
+                </ul>
+                <div class="project-actions">
+                    <a href="index.html#contact" class="btn-primary-pill">Request Live Demo <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="pf-esic.html" class="btn-outline-pill">Explore PF Services</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 2: RN Bill App (Mobile & Desktop) -->
+        <article id="rn-bill" class="project-case reverse">
+            <div class="project-visual">
+                <div class="mockup-bar">
+                    <span class="dot dot-r"></span>
+                    <span class="dot dot-y"></span>
+                    <span class="dot dot-g"></span>
+                    <span class="mockup-label">RN Bill App • Mobile &amp; Desktop</span>
+                </div>
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&auto=format&fit=crop" alt="RN Bill App for Mobile and Desktop">
+            </div>
+
+            <div class="project-content">
+                <div class="project-num">PROJECT 02</div>
+                <div class="project-platform-badge"><i class="fa-solid fa-mobile-screen-button"></i> Mobile &amp; Desktop App</div>
+                <h3>RN Bill App</h3>
+                <p>A fast, modern billing and invoicing solution built for both mobile and desktop devices—helping businesses generate professional bills, track payments, and manage daily sales from anywhere.</p>
+                <ul class="project-features">
+                    <li><i class="fa-solid fa-circle-check"></i> Works seamlessly on both Android/Mobile &amp; Windows Desktop</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Instant GST/non-GST invoice generation with PDF &amp; print export</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Party ledger, payment tracking &amp; quick sales summaries</li>
+                </ul>
+                <div class="project-actions">
+                    <a href="index.html#contact" class="btn-primary-pill">Request Live Demo <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="app-dev.html" class="btn-outline-pill">View App Capabilities</a>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- 5. WATERMARK HIGHLIGHTS -->
+    <section class="highlights-section">
+        <div class="watermark-heading">Our Work</div>
+        <div class="highlights-inner">
+            <div class="section-header" style="margin-bottom: 16px;">
+                <h2>Why businesses trust our software</h2>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <h4>Built for Daily Speed</h4>
+                    <p>Clean, distraction-free interfaces so your team can generate bills and PF challans in minutes, not hours.</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>Desktop + Mobile Ready</h4>
+                    <p>Use your tools smoothly on office PCs as well as on-the-go mobile screens whenever you need access.</p>
+                </div>
+                <div class="highlight-card">
+                    <h4>Direct Support</h4>
+                    <p>Backed directly by RN Consultancy for setup, custom modifications, and ongoing technical assistance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-inner">
+            <div>
+                <h3>Want a Custom App or Software Like These?</h3>
+                <p>Contact RN Consultancy to get a live demo of PF Challan App, RN Bill App, or a custom-built solution tailored for your business.</p>
+            </div>
+            <a href="index.html#contact" class="btn-banner-white">
+                Contact Us <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer>
+        <div class="footer-top">
+            <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" style="height: 54px; width: auto;">
+            <div class="footer-tagline">Consult • Comply • Innovate</div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RN Consultancy | Projects &amp; Products Division. All Rights Reserved.</span>
+            <span>Designed &amp; Developed by Hitesh Kolhe (RN Consultancy)</span>
+        </div>
+    </footer>
+
+    <script>
+        // Typewriter Animation
+        const animatedWords = ["PF Challan Automation", "Mobile & Desktop Billing", "Everyday Business Efficiency"];
+        let wordIdx = 0, charIdx = 0, isDeletingWord = false;
+        const targetElement = document.getElementById("typewriterTarget");
+
+        function typeLoop() {
+            if (!targetElement) return;
+            const currentWord = animatedWords[wordIdx];
+            if (isDeletingWord) {
+                targetElement.textContent = currentWord.substring(0, charIdx - 1);
+                charIdx--;
+            } else {
+                targetElement.textContent = currentWord.substring(0, charIdx + 1);
+                charIdx++;
+            }
+
+            let typeSpeed = isDeletingWord ? 40 : 80;
+            if (!isDeletingWord && charIdx === currentWord.length) {
+                typeSpeed = 1800;
+                isDeletingWord = true;
+            } else if (isDeletingWord && charIdx === 0) {
+                isDeletingWord = false;
+                wordIdx = (wordIdx + 1) % animatedWords.length;
+                typeSpeed = 400;
+            }
+            setTimeout(typeLoop, typeSpeed);
+        }
+        document.addEventListener("DOMContentLoaded", typeLoop);
+
+        // Floating subnav active state
+        document.querySelectorAll('.floating-subnav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.floating-subnav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
