@@ -3,682 +3,808 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Marketing & Growth Services | RN Consultancy</title>
+    <title>Digital Marketing &amp; Growth Services | RN Consultancy</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary-dark: #070d1e;
-            --primary-slate: #1e293b;
-            --accent: #2563eb;
-            --accent-glow: #00d2f0;
-            --accent-hover: #1d4ed8;
-            --bg-main: #f8fafc;
-            --surface-white: #ffffff;
-            --card-border: #e2e8f0;
-            --card-border-glow: rgba(0, 210, 240, 0.45);
-            --text-main: #0b1329;
-            --text-muted: #64748b;
-            --shadow-soft: 0 10px 30px -5px rgba(11, 19, 41, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.16);
-            --glow-cyan: 0 0 25px rgba(0, 210, 240, 0.28);
-            --glow-blue: 0 0 25px rgba(37, 99, 235, 0.25);
-            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --brand-navy: #070c38;
+            --brand-purple: #6a0dad;
+            --brand-violet: #9b00e8;
+            --brand-blue: #0066cc;
+            --brand-cyan: #0099ff;
+            --brand-gradient: linear-gradient(90deg, #7b00d4 0%, #9b00e8 30%, #0066cc 75%, #0099ff 100%);
+            --bg-white: #ffffff;
+            --bg-soft: #f5f5f7;
+            --bg-light-tint: #f8f7ff;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        
-        body { 
-            background-color: var(--bg-main); 
-            color: var(--text-main); 
-            line-height: 1.6; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
             overflow-x: hidden;
-            position: relative;
         }
 
-        /* High-Tech Light Background Grid Pattern & Ambient Glow Orbs */
-        .page-bg-mesh {
+        /* 1. STICKY CLEAN HEADER (Matches Main Site) */
+        header {
             position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            background: 
-                radial-gradient(circle at 15% 15%, rgba(0, 210, 240, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 65%, rgba(37, 99, 235, 0.09) 0%, transparent 50%),
-                linear-gradient(180deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%);
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.8);
         }
 
-        .page-bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-            background-size: 40px 40px;
-            mask-image: radial-gradient(ellipse at 50% 30%, #000 60%, transparent 95%);
-            -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 60%, transparent 95%);
-        }
-
-        /* Top Digital Status Bar */
-        .digital-status-strip {
-            background: linear-gradient(90deg, #070d1e 0%, #0f1c3f 100%);
-            color: #94a3b8;
-            font-size: 11.5px;
-            font-family: 'JetBrains Mono', monospace;
-            padding: 7px 24px;
+        .nav-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0, 210, 240, 0.3);
-            position: relative;
-            z-index: 1001;
         }
-        .status-pulse {
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo-img {
+            height: 64px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .brand-logo-img {
+            transform: scale(1.04);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--brand-navy);
+            font-size: 14px;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: #38bdf8;
-            font-weight: 700;
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            transition: all 0.25s;
         }
-        .status-pulse::before {
+
+        .back-btn:hover {
+            border-color: var(--brand-purple);
+            color: var(--brand-purple);
+        }
+
+        .nav-cta-pill {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(106, 13, 173, 0.28);
+            transition: all 0.25s;
+        }
+
+        .nav-cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 153, 255, 0.35);
+        }
+
+        /* 2. FULL-WIDTH ENTERPRISE HERO */
+        .hero-section {
+            position: relative;
+            margin-top: 84px;
+            background: linear-gradient(135deg, #070c38 0%, #1d1157 55%, #004e92 100%);
+            color: #ffffff;
+            padding: 96px 32px 130px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
             content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(125deg, rgba(0, 153, 255, 0.14) 0px, rgba(0, 153, 255, 0.14) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(55deg, rgba(155, 0, 232, 0.12) 0px, rgba(155, 0, 232, 0.12) 1px, transparent 1px, transparent 24px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-dot {
             width: 8px;
             height: 8px;
-            background: #00d2f0;
+            background: #10b981;
             border-radius: 50%;
-            box-shadow: 0 0 10px #00d2f0;
-            animation: pulseDot 1.8s infinite;
-        }
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.8); }
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGreen 1.8s infinite;
         }
 
-        /* Header Navigation */
-        header { 
-            background: rgba(255, 255, 255, 0.88); 
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
-            border-bottom: 1px solid rgba(226, 232, 240, 0.9); 
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-        }
-        .nav-container { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            max-width: 1240px; 
-            margin: 0 auto; 
-            padding: 14px 24px; 
-        }
-        
-        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .brand-logo-icon { 
-            width: 44px; 
-            height: 44px; 
-            background: linear-gradient(135deg, #070d1e, #2563eb); 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            color: #ffffff;
-            font-size: 19px;
-            box-shadow: 0 0 16px rgba(37, 99, 235, 0.4), inset 0 0 10px rgba(0, 210, 240, 0.3);
-            border: 1px solid rgba(0, 210, 240, 0.5);
-            transition: var(--transition);
-        }
-        .logo-wrapper:hover .brand-logo-icon { transform: rotate(-5deg) scale(1.05); box-shadow: 0 0 22px rgba(0, 210, 240, 0.6); }
-
-        .logo-title { font-size: 21px; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.5px; }
-        .logo-title span { color: var(--accent); }
-        .logo-subtitle { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
-
-        .back-btn { 
-            text-decoration: none; 
-            color: var(--primary-dark); 
-            padding: 9px 22px; 
-            font-weight: 700; 
-            font-size: 13.5px; 
-            border-radius: 50px; 
-            background: #ffffff; 
-            border: 1.5px solid var(--card-border); 
-            transition: var(--transition); 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            box-shadow: var(--shadow-soft);
-        }
-        .back-btn:hover { 
-            border-color: var(--accent-glow); 
-            color: var(--accent); 
-            transform: translateY(-2px); 
-            box-shadow: 0 4px 18px rgba(0, 210, 240, 0.25);
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 0.7; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
 
-        /* Hero Section */
-        .hero { 
-            padding: 80px 24px 60px; 
-            max-width: 1240px;
-            margin: 0 auto;
-            text-align: center;
-            animation: textFadeUp 0.8s ease-out forwards;
-        }
-        
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 20px;
-            background: #ffffff;
-            border: 1.5px solid rgba(0, 210, 240, 0.4);
-            border-radius: 50px;
-            color: var(--accent);
-            font-size: 12.5px;
-            font-weight: 800;
+        .hero-inner h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.12;
+            max-width: 860px;
+            letter-spacing: -1.2px;
             margin-bottom: 22px;
-            box-shadow: 0 0 20px rgba(0, 210, 240, 0.2);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .hero-badge i { color: #00d2f0; }
-
-        .hero h1 { 
-            font-size: 50px; 
-            font-weight: 800; 
-            line-height: 1.25; 
-            margin-bottom: 20px; 
-            color: var(--primary-dark); 
-            letter-spacing: -1.5px; 
         }
 
         .typewriter-text {
-            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+            background: linear-gradient(90deg, #c084fc 0%, #38bdf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            border-right: 3px solid var(--accent-glow);
-            padding-right: 5px;
+            border-right: 3px solid #38bdf8;
+            padding-right: 6px;
             animation: blinkCursor 0.75s infinite;
         }
 
-        .hero p { 
-            font-size: 17.5px; 
-            color: var(--text-muted); 
-            margin-bottom: 36px; 
-            max-width: 750px; 
-            margin-left: auto; 
-            margin-right: auto; 
-            font-weight: 500; 
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #38bdf8; }
         }
 
-        /* Split Info Container */
-        .info-container { 
-            max-width: 1240px; 
-            margin: 0 auto 80px; 
-            padding: 0 24px; 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 50px; 
-            align-items: center; 
+        .hero-inner p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 680px;
+            line-height: 1.65;
+            margin-bottom: 32px;
         }
-        .info-text {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 24px;
-            border: 1px solid var(--card-border);
-            box-shadow: var(--shadow-soft);
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 24px;
+            max-width: 740px;
+        }
+
+        .hero-metrics span {
+            color: #7dd3fc;
+            font-weight: 700;
+        }
+
+        /* 3. FLOATING PILL SUB-NAV BAR */
+        .floating-subnav-wrapper {
             position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            margin-top: -32px;
+            padding: 0 16px;
         }
-        .info-text::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            border-radius: 24px 24px 0 0;
-            background: linear-gradient(90deg, #2563eb, #00d2f0);
+
+        .floating-subnav {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(7, 12, 56, 0.12);
         }
-        .info-text h2 { 
-            font-size: 34px; 
-            font-weight: 800; 
-            color: var(--primary-dark); 
-            margin-bottom: 18px; 
-            line-height: 1.25; 
-            letter-spacing: -0.5px;
+
+        .floating-subnav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: all 0.25s;
         }
-        .info-text h2 span { 
-            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+
+        .floating-subnav a:hover,
+        .floating-subnav a.active {
+            background: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        /* 4. SPLIT EDITORIAL INFO SECTION */
+        .overview-section {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 96px 32px;
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--brand-purple);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .editorial-text h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.8vw, 44px);
+            font-weight: 500;
+            line-height: 1.18;
+            color: var(--brand-navy);
+            letter-spacing: -0.8px;
+            margin-bottom: 20px;
+        }
+
+        .editorial-text h2 span {
+            background: var(--brand-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .info-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; line-height: 1.7; }
-        
-        .info-image-wrapper { 
-            position: relative; 
-            border-radius: 24px; 
-            overflow: hidden; 
-            box-shadow: 0 20px 40px -10px rgba(11, 19, 41, 0.12), var(--glow-cyan); 
-            border: 2px solid rgba(0, 210, 240, 0.4); 
-            height: 390px; 
-        }
-        .info-image-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
-        .info-image-wrapper:hover img { transform: scale(1.05); }
 
-        /* Services Grid Section */
-        .services-section { padding: 40px 24px 90px; max-width: 1240px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 55px; }
-        .section-title h2 { font-size: 36px; font-weight: 800; color: var(--primary-dark); margin-bottom: 10px; letter-spacing: -0.5px; }
-        .section-title p { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-
-        .services-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 28px; 
+        .editorial-text p {
+            font-size: 16px;
+            color: var(--text-body);
+            line-height: 1.75;
+            margin-bottom: 16px;
         }
 
-        .service-card { 
-            background: var(--surface-white); 
-            border: 1px solid var(--card-border); 
-            border-radius: 20px; 
+        .editorial-media img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(7, 12, 56, 0.1);
+        }
+
+        /* 5. STRATEGIC GROWTH MODULES (3-Column Clean Enterprise) */
+        .modules-section {
+            background: var(--bg-soft);
+            padding: 96px 32px;
+        }
+
+        .modules-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 52px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 500;
+            color: var(--brand-navy);
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-body);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .module-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
             overflow: hidden;
-            transition: var(--transition);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            box-shadow: var(--shadow-soft);
-            position: relative;
-        }
-        .service-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            border: 1.5px solid transparent;
-            pointer-events: none;
-            transition: var(--transition);
-        }
-        .service-card:hover { 
-            transform: translateY(-8px); 
-            box-shadow: 0 20px 40px -10px rgba(0, 210, 240, 0.22);
-        }
-        .service-card:hover::after {
-            border-color: rgba(0, 210, 240, 0.6);
         }
 
-        .card-image-box {
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(7, 12, 56, 0.1);
+        }
+
+        .module-media {
             position: relative;
-            width: 100%;
-            height: 185px;
+            height: 200px;
             overflow: hidden;
         }
-        .card-image-box img {
+
+        .module-media img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease-out;
-        }
-        .service-card:hover .card-image-box img {
-            transform: scale(1.08);
         }
 
-        .icon-badge {
+        .module-badge {
             position: absolute;
-            bottom: -20px;
-            left: 24px;
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, #070d1e, #1e293b);
-            color: #00d2f0;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 0 16px rgba(0, 210, 240, 0.4);
-            border: 2px solid #ffffff;
-            transition: var(--transition);
-            z-index: 2;
-        }
-        .service-card:hover .icon-badge {
-            background: linear-gradient(135deg, #2563eb, #00d2f0);
+            top: 16px;
+            left: 16px;
+            background: var(--brand-navy);
             color: #ffffff;
-            transform: rotate(-6deg) scale(1.08);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
-        .card-body {
-            padding: 34px 24px 28px;
+        .module-body {
+            padding: 28px 24px;
+            flex-grow: 1;
+        }
+
+        .module-body h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .module-body > p {
+            font-size: 14.5px;
+            color: var(--text-body);
+            margin-bottom: 20px;
+            line-height: 1.65;
+        }
+
+        .service-checklist {
+            list-style: none;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
+            gap: 10px;
         }
 
-        .service-card h3 { font-size: 20px; color: var(--primary-dark); margin-bottom: 12px; font-weight: 700; transition: var(--transition); }
-        .service-card:hover h3 { color: var(--accent); }
-        .service-card p { font-size: 14.5px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
-
-        .service-checklist { list-style: none; margin-bottom: 10px; }
-        .service-checklist li { position: relative; padding-left: 24px; margin-bottom: 10px; color: var(--primary-dark); font-size: 13.5px; font-weight: 600; }
-        .service-checklist li i { position: absolute; left: 0; top: 3px; color: #00d2f0; font-size: 14px; text-shadow: 0 0 8px rgba(0, 210, 240, 0.5); }
-
-        /* Process Execution Section */
-        .process-section { 
-            background: #ffffff; 
-            border-top: 1px solid var(--card-border); 
-            border-bottom: 1px solid var(--card-border); 
-            padding: 90px 24px; 
-            position: relative;
+        .service-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--brand-navy);
+            font-weight: 500;
         }
-        .process-container { max-width: 1240px; margin: 0 auto; }
-        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
-        
-        .process-item { 
-            background: var(--bg-main); 
-            border: 1px solid var(--card-border); 
-            border-radius: 18px; 
-            padding: 32px 24px; 
-            text-align: left; 
-            transition: var(--transition); 
+
+        .service-checklist li i {
+            color: var(--brand-cyan);
+            margin-top: 4px;
+        }
+
+        /* 6. WATERMARK "How it works" + 4-STEP EXECUTION FRAMEWORK */
+        .process-section {
+            padding: 96px 32px;
             position: relative;
             overflow: hidden;
         }
-        .process-item::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #2563eb, #00d2f0);
-            opacity: 0;
-            transition: var(--transition);
-        }
-        .process-item:hover { 
-            background: #ffffff; 
-            border-color: rgba(0, 210, 240, 0.5); 
-            transform: translateY(-6px); 
-            box-shadow: 0 15px 35px -5px rgba(0, 210, 240, 0.2); 
-        }
-        .process-item:hover::before { opacity: 1; }
-        
-        .process-badge-icon { 
-            width: 52px; 
-            height: 52px; 
-            background: #ffffff; 
-            border: 1.5px solid var(--card-border); 
-            border-radius: 14px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 20px; 
-            color: var(--accent); 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04); 
-            margin-bottom: 20px; 
-            transition: var(--transition);
-        }
-        .process-item:hover .process-badge-icon {
-            background: linear-gradient(135deg, #070d1e, #2563eb);
-            color: #00d2f0;
-            border-color: #00d2f0;
-            box-shadow: 0 0 16px rgba(0, 210, 240, 0.4);
-            transform: scale(1.08);
-        }
 
-        .process-item h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--primary-dark); }
-        .process-item p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
-
-        /* High Conversion CTA Section */
-        .cta-section { padding: 80px 24px; max-width: 1240px; margin: 0 auto; }
-        .cta-card-container { 
-            background: #ffffff; 
-            padding: 56px 40px; 
-            border-radius: 28px; 
-            border: 1.5px solid rgba(0, 210, 240, 0.35); 
-            box-shadow: 0 25px 50px -12px rgba(11, 19, 41, 0.1), var(--glow-cyan);
-            position: relative;
-            overflow: hidden;
+        .watermark-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(64px, 13vw, 165px);
+            font-weight: 700;
+            color: rgba(7, 12, 56, 0.04);
+            line-height: 0.9;
             text-align: center;
-        }
-        .cta-card-container::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, #070d1e, #2563eb, #00d2f0);
+            margin-bottom: -24px;
+            user-select: none;
+            letter-spacing: -4px;
         }
 
-        .cta-card-container h3 { font-size: 32px; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px; letter-spacing: -0.5px; }
-        .cta-card-container p { font-size: 16px; color: var(--text-muted); max-width: 650px; margin: 0 auto 32px; font-weight: 500; }
+        .process-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
 
-        .btn-cta-action {
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .process-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .process-item:hover {
+            border-color: var(--brand-purple);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(106, 13, 173, 0.1);
+        }
+
+        .process-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .process-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .process-item p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        /* 7. FULL-WIDTH ACCENT CTA BANNER */
+        .cta-banner {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 72px 32px;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-inner h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cta-inner p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+        }
+
+        .btn-banner-white {
+            background: #ffffff;
+            color: var(--brand-navy);
+            padding: 15px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 10px;
-            padding: 16px 42px;
-            border-radius: 50px;
-            font-size: 15.5px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #070d1e, #2563eb);
-            color: #ffffff;
-            text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 0 20px rgba(0, 210, 240, 0.3);
-            border: 1px solid rgba(0, 210, 240, 0.4);
-        }
-        .btn-cta-action:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5), 0 0 25px rgba(0, 210, 240, 0.6);
-            background: linear-gradient(135deg, #2563eb, #00d2f0);
-            color: #070d1e;
+            transition: transform 0.25s;
         }
 
-        footer { 
-            background: #070d1e; 
-            color: #94a3b8; 
-            text-align: center; 
-            padding: 36px 24px; 
-            font-size: 14px; 
-            border-top: 1px solid rgba(0, 210, 240, 0.2);
+        .btn-banner-white:hover {
+            transform: translateY(-2px);
         }
 
-        @keyframes textFadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* 8. EDITORIAL FOOTER */
+        footer {
+            background: #ffffff;
+            padding: 56px 32px 32px;
+            max-width: 1360px;
+            margin: 0 auto;
         }
-        @keyframes blinkCursor {
-            0%, 100% { border-color: transparent; }
-            50% { border-color: var(--accent-glow); }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--brand-navy);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         @media (max-width: 1024px) {
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .process-grid { grid-template-columns: repeat(2, 1fr); }
-            .info-container { grid-template-columns: 1fr; gap: 40px; }
-            .info-image-wrapper { height: 320px; }
+            .editorial-grid,
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 640px) {
-            .digital-status-strip { display: none; }
-            .hero h1 { font-size: 34px; }
-            .services-grid { grid-template-columns: 1fr; }
+            .brand-logo-img { height: 48px; }
+            .nav-cta-pill { display: none; }
             .process-grid { grid-template-columns: 1fr; }
-            .cta-card-container { padding: 36px 20px; }
-            .cta-card-container h3 { font-size: 24px; }
-            .btn-cta-action { width: 100%; }
+            .hero-section { padding: 72px 24px 100px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Ambient Digital Canvas Glow Background -->
-    <div class="page-bg-mesh"></div>
-    <div class="page-bg-grid"></div>
-
-    <!-- Live Telemetry Status Strip -->
-    <div class="digital-status-strip">
-        <span class="status-pulse">MARKETING LABS AUDIT GATEWAY ONLINE</span>
-        <span>SECURITY ENCRYPTION: TLS 1.3 / GOOGLE PARTNER ALIGNED</span>
-    </div>
-
-    <!-- Header Navigation -->
+    <!-- 1. CLEAN STICKY HEADER WITH LOGO ONLY -->
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-wrapper">
-                <div class="brand-logo-icon">
-                    <i class="fa-solid fa-bullhorn"></i>
-                </div>
-                <div>
-                    <div class="logo-title">RN <span>Marketing Labs</span></div>
-                    <div class="logo-subtitle">Performance & Growth Division</div>
-                </div>
+                <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" class="brand-logo-img">
             </a>
-            
-            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+                <a href="index.html#contact" class="nav-cta-pill">Kickstart Digital Growth</a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">
-            <i class="fa-solid fa-chart-line"></i> DATA-DRIVEN GROWTH ENGINE
-        </div>
-        <h1>Scale Your Digital Footprint <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
-        <p>Target hyper-relevant customers, launch high-conversion performance marketing campaigns, and maximize your business ROI.</p>
-    </section>
-
-    <!-- Split-Screen Info Section -->
-    <section class="info-container">
-        <div class="info-text">
-            <h2>Why Targeted Performance Marketing <span>Matters?</span></h2>
-            <p>Simply launching a website or corporate portal is no longer enough. Without custom-tailored audience intelligence and structured search visibility metrics, your business risks being buried under competitors.</p>
-            <p>At RN Consultancy, we structure clean marketing architectures to overcome local business constraints. We combine high-intent SEO, dynamic social media curation, and algorithmic ad tracking networks to pipeline qualified leads directly to your business.</p>
-        </div>
-        <div class="info-image-wrapper">
-            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Digital Marketing Metrics Dashboard">
-        </div>
-    </section>
-
-    <!-- Services Grid Section -->
-    <section class="services-section">
-        <div class="section-title">
-            <h2>Strategic Growth Modules</h2>
-            <p>Explore performance-focused marketing models optimized to generate predictable revenue streams.</p>
-        </div>
-        
-        <div class="services-grid">
-            <!-- Module 1: SEO -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?q=80&w=600&auto=format&fit=crop" alt="SEO Strategy">
-                    <div class="icon-badge"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Search Engine Optimization</h3>
-                    <p>Rank high on relevant Google search phrases naturally, driving sustainable organic discovery streams to your business page without extra ad spend.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Advanced keyword mapping & analysis</li>
-                        <li><i class="fa-solid fa-circle-check"></i> On-page & technical metadata tuning</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Local SEO & Google Business Profile setup</li>
-                    </ul>
-                </div>
+    <!-- 2. FULL-WIDTH ENTERPRISE HERO -->
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span>
+                MARKETING LABS AUDIT GATEWAY ONLINE
             </div>
-
-            <!-- Module 2: Paid Performance Ads -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?q=80&w=600&auto=format&fit=crop" alt="Paid Performance Ads">
-                    <div class="icon-badge"><i class="fa-solid fa-rectangle-ad"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Paid Performance Ads</h3>
-                    <p>Deploy hyper-targeted advertising budgets across modern networks to reach high-value buyers matching your ideal client profiles.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Google Search, Display & Video ad setup</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Meta (Facebook & Instagram) ad campaigns</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Dynamic user retargeting funnels</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Module 3: Social Media Curation -->
-            <div class="service-card">
-                <div class="card-image-box">
-                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="Social Media Curation">
-                    <div class="icon-badge"><i class="fa-solid fa-hashtag"></i></div>
-                </div>
-                <div class="card-body">
-                    <h3>Social Media Curation</h3>
-                    <p>Optimize your social channels to build brand authority, engage prospective buyers, and build lasting market presence.</p>
-                    <ul class="service-checklist">
-                        <li><i class="fa-solid fa-circle-check"></i> Strategic brand asset calendar</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Content creation & visual planning</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Active customer engagement management</li>
-                    </ul>
-                </div>
+            <h1>Scale Your Digital Footprint <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
+            <p>Target hyper-relevant customers, launch high-conversion performance marketing campaigns, and maximize your business ROI.</p>
+            <div class="hero-metrics">
+                <div>ENGINE: <span>DATA-DRIVEN GROWTH</span></div>
+                <div>SECURITY: <span>TLS 1.3 ENCRYPTED</span></div>
+                <div>ALIGNMENT: <span>GOOGLE PARTNER ALIGNED</span></div>
             </div>
         </div>
     </section>
 
-    <!-- Execution Process Framework -->
-    <section class="process-section">
-        <div class="process-container">
-            <div class="section-title">
+    <!-- 3. FLOATING PILL SUB-NAV -->
+    <div class="floating-subnav-wrapper">
+        <nav class="floating-subnav">
+            <a href="#overview" class="active">Why it matters</a>
+            <a href="#modules">Growth Modules</a>
+            <a href="#process">Execution Framework</a>
+            <a href="index.html#contact">Talk to an expert</a>
+        </nav>
+    </div>
+
+    <!-- 4. SPLIT EDITORIAL OVERVIEW -->
+    <section id="overview" class="overview-section">
+        <div class="editorial-grid">
+            <div class="editorial-text">
+                <div class="eyebrow">// PERFORMANCE &amp; GROWTH DIVISION</div>
+                <h2>Why Targeted Performance Marketing <span>Matters?</span></h2>
+                <p>Simply launching a website or corporate portal is no longer enough. Without custom-tailored audience intelligence and structured search visibility metrics, your business risks being buried under competitors.</p>
+                <p>At RN Consultancy, we structure clean marketing architectures to overcome local business constraints. We combine high-intent SEO, dynamic social media curation, and algorithmic ad tracking networks to pipeline qualified leads directly to your business.</p>
+            </div>
+            <div class="editorial-media">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Digital Marketing Metrics Dashboard">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. STRATEGIC GROWTH MODULES -->
+    <section id="modules" class="modules-section">
+        <div class="modules-inner">
+            <div class="section-header">
+                <div class="eyebrow">// STRATEGIC GROWTH MODULES</div>
+                <h2>Performance-focused marketing models</h2>
+                <p>Explore performance-focused marketing models optimized to generate predictable revenue streams.</p>
+            </div>
+
+            <div class="modules-grid">
+                <!-- Module 1: SEO -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1571721795195-a2ca2d3370a9?q=80&w=600&auto=format&fit=crop" alt="SEO Strategy">
+                        <div class="module-badge">SEO</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Search Engine Optimization</h3>
+                        <p>Rank high on relevant Google search phrases naturally, driving sustainable organic discovery streams to your business page without extra ad spend.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Advanced keyword mapping &amp; analysis</li>
+                            <li><i class="fa-solid fa-circle-check"></i> On-page &amp; technical metadata tuning</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Local SEO &amp; Google Business Profile setup</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 2: Paid Performance Ads -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?q=80&w=600&auto=format&fit=crop" alt="Paid Performance Ads">
+                        <div class="module-badge">PAID ADS</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Paid Performance Ads</h3>
+                        <p>Deploy hyper-targeted advertising budgets across modern networks to reach high-value buyers matching your ideal client profiles.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Google Search, Display &amp; Video ad setup</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Meta (Facebook &amp; Instagram) ad campaigns</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Dynamic user retargeting funnels</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Module 3: Social Media Curation -->
+                <div class="module-card">
+                    <div class="module-media">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600&auto=format&fit=crop" alt="Social Media Curation">
+                        <div class="module-badge">SOCIAL MEDIA</div>
+                    </div>
+                    <div class="module-body">
+                        <h3>Social Media Curation</h3>
+                        <p>Optimize your social channels to build brand authority, engage prospective buyers, and build lasting market presence.</p>
+                        <ul class="service-checklist">
+                            <li><i class="fa-solid fa-circle-check"></i> Strategic brand asset calendar</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Content creation &amp; visual planning</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Active customer engagement management</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. WATERMARK + 4-STEP EXECUTION FRAMEWORK -->
+    <section id="process" class="process-section">
+        <div class="watermark-heading">How it works</div>
+        <div class="process-inner">
+            <div class="section-header" style="margin-bottom: 24px;">
                 <h2>Our Execution Framework</h2>
                 <p>How we take your business from basic visibility to scalable customer acquisition.</p>
             </div>
-            
+
             <div class="process-grid">
-                <!-- Step 1 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                    <h4>1. Competitor Audits</h4>
+                    <div class="process-num">01</div>
+                    <h4>Competitor Audits</h4>
                     <p>We analyze competitor ad setups, keyword targets, and traffic channels to build a superior custom marketing strategy.</p>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-bullseye"></i></div>
-                    <h4>2. Funnel Construction</h4>
+                    <div class="process-num">02</div>
+                    <h4>Funnel Construction</h4>
                     <p>We design high-conversion landing page templates with clear call-to-action triggers to minimize visitor drop-offs.</p>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-sliders"></i></div>
-                    <h4>3. Campaign Launch</h4>
+                    <div class="process-num">03</div>
+                    <h4>Campaign Launch</h4>
                     <p>We launch precise ad campaigns targeted by location, interests, demographics, and professional industry sectors.</p>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
-                    <h4>4. Continuous Optimization</h4>
+                    <div class="process-num">04</div>
+                    <h4>Continuous Optimization</h4>
                     <p>Our team continuously monitors metrics to optimize ad spend, lower cost-per-lead, and maximize total conversions.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- High Conversion Call To Action -->
-    <section class="cta-section">
-        <div class="cta-card-container">
-            <h3>Ready to Scale Your Customer Pipeline?</h3>
-            <p>Let RN Consultancy launch an optimized performance marketing campaign built to deliver qualified leads straight to your dashboard.</p>
-            <a href="index.html#contact" class="btn-cta-action">
+    <!-- 7. HIGH CONVERSION CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-inner">
+            <div>
+                <h3>Ready to Scale Your Customer Pipeline?</h3>
+                <p>Let RN Consultancy launch an optimized performance marketing campaign built to deliver qualified leads straight to your dashboard.</p>
+            </div>
+            <a href="index.html#contact" class="btn-banner-white">
                 Kickstart Digital Growth <i class="fa-solid fa-rocket"></i>
             </a>
         </div>
     </section>
 
+    <!-- 8. FOOTER -->
     <footer>
-        <p>&copy; 2026 RN Consultancy | Digital Marketing Division. All Rights Reserved.</p>
-        <p style="margin-top: 4px; font-size: 12px; opacity: 0.8;">Designed & Developed by Hitesh Kolhe (RN Consultancy)</p>
+        <div class="footer-top">
+            <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" style="height: 54px; width: auto;">
+            <div class="footer-tagline">Consult • Comply • Innovate</div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RN Consultancy | Digital Marketing Division. All Rights Reserved.</span>
+            <span>Designed &amp; Developed by Hitesh Kolhe (RN Consultancy)</span>
+        </div>
     </footer>
 
     <script>
+        // Typewriter Animation
         const animatedWords = ["High-Intent Customer Leads", "High-ROI Meta & Google Ads", "Top Search Engine Rankings"];
         let wordIdx = 0, charIdx = 0, isDeletingWord = false;
         const targetElement = document.getElementById("typewriterTarget");
@@ -695,19 +821,25 @@
             }
 
             let typeSpeed = isDeletingWord ? 40 : 80;
-
             if (!isDeletingWord && charIdx === currentWord.length) {
-                typeSpeed = 1800; 
+                typeSpeed = 1800;
                 isDeletingWord = true;
             } else if (isDeletingWord && charIdx === 0) {
                 isDeletingWord = false;
                 wordIdx = (wordIdx + 1) % animatedWords.length;
-                typeSpeed = 400; 
+                typeSpeed = 400;
             }
-
             setTimeout(typeLoop, typeSpeed);
         }
         document.addEventListener("DOMContentLoaded", typeLoop);
+
+        // Floating subnav active state
+        document.querySelectorAll('.floating-subnav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.floating-subnav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>
