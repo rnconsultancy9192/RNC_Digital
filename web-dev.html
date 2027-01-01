@@ -7,781 +7,881 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --primary-dark: #0b1329;
-            --primary-slate: #1e293b;
-            --accent: #2563eb;
-            --accent-glow: #3b82f6;
-            --accent-hover: #1d4ed8;
-            --neon-cyan: #00d2f0;
-            --neon-cyan-glow: rgba(0, 210, 240, 0.45);
-            --neon-blue-glow: rgba(37, 99, 235, 0.25);
-            
-            --bg-main: #f8fafc;
-            --surface-white: #ffffff;
-            --surface-glass: rgba(255, 255, 255, 0.85);
-            --card-border: rgba(226, 232, 240, 0.9);
-            --card-border-glow: rgba(0, 210, 240, 0.5);
-            
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --shadow-soft: 0 10px 30px -5px rgba(15, 23, 42, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.18), 0 0 25px rgba(0, 210, 240, 0.2);
-            --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            --brand-navy: #070c38;
+            --brand-purple: #6a0dad;
+            --brand-violet: #9b00e8;
+            --brand-blue: #0066cc;
+            --brand-cyan: #0099ff;
+            --brand-gradient: linear-gradient(90deg, #7b00d4 0%, #9b00e8 30%, #0066cc 75%, #0099ff 100%);
+            --bg-white: #ffffff;
+            --bg-soft: #f5f5f7;
+            --bg-light-tint: #f8f7ff;
+            --text-dark: #111827;
+            --text-body: #374151;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
-        
-        body { 
-            background-color: var(--bg-main); 
-            color: var(--text-main); 
-            line-height: 1.6; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
             overflow-x: hidden;
-            position: relative;
         }
 
-        /* High-Tech Background: Geometric Grid & Ambient Glow Orbs */
-        .page-bg-mesh {
+        /* 1. STICKY CLEAN HEADER (Matches Main Site) */
+        header {
             position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-            background-color: #f8fafc;
-            background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-            background-size: 44px 44px;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.8);
         }
 
-        .ambient-glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(100px);
-            pointer-events: none;
-            z-index: -1;
-            opacity: 0.65;
-        }
-        .orb-1 {
-            width: 450px;
-            height: 450px;
-            top: -100px;
-            left: 5%;
-            background: radial-gradient(circle, rgba(0, 210, 240, 0.18) 0%, rgba(37, 99, 235, 0.08) 70%, transparent 100%);
-            animation: orbFloat 14s ease-in-out infinite alternate;
-        }
-        .orb-2 {
-            width: 500px;
-            height: 500px;
-            top: 40%;
-            right: -80px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0, 210, 240, 0.08) 60%, transparent 100%);
-            animation: orbFloat 18s ease-in-out infinite alternate-reverse;
-        }
-
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(40px, 50px) scale(1.1); }
-        }
-
-        /* Digital Telemetry Ribbon */
-        .system-telemetry-bar {
-            background: linear-gradient(90deg, #0b1329 0%, #1e293b 100%);
-            color: #94a3b8;
-            font-size: 11px;
-            font-family: 'JetBrains Mono', monospace;
-            padding: 8px 24px;
+        .nav-container {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 10px 32px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0, 210, 240, 0.35);
-            box-shadow: 0 4px 15px rgba(11, 19, 41, 0.15);
         }
-        .telemetry-live {
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo-img {
+            height: 64px;
+            width: auto;
+            max-width: 220px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-wrapper:hover .brand-logo-img {
+            transform: scale(1.04);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: var(--brand-navy);
+            font-size: 14px;
+            font-weight: 600;
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            color: #e2e8f0;
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            transition: all 0.25s;
         }
+
+        .back-btn:hover {
+            border-color: var(--brand-purple);
+            color: var(--brand-purple);
+        }
+
+        .nav-cta-pill {
+            background: var(--brand-gradient);
+            color: #ffffff;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(106, 13, 173, 0.28);
+            transition: all 0.25s;
+        }
+
+        .nav-cta-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 153, 255, 0.35);
+        }
+
+        /* 2. FULL-WIDTH ENTERPRISE HERO */
+        .hero-section {
+            position: relative;
+            margin-top: 84px;
+            background: linear-gradient(135deg, #070c38 0%, #1d1157 55%, #004e92 100%);
+            color: #ffffff;
+            padding: 96px 32px 130px;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(125deg, rgba(0, 153, 255, 0.14) 0px, rgba(0, 153, 255, 0.14) 1px, transparent 1px, transparent 24px),
+                repeating-linear-gradient(55deg, rgba(155, 0, 232, 0.12) 0px, rgba(155, 0, 232, 0.12) 1px, transparent 1px, transparent 24px);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #c4b5fd;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         .live-dot {
             width: 8px;
             height: 8px;
-            background: var(--neon-cyan);
+            background: #10b981;
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--neon-cyan);
-            animation: pulseCyan 1.5s infinite;
-        }
-        .telemetry-meta {
-            display: flex;
-            gap: 18px;
-            font-size: 11px;
-        }
-        .telemetry-meta span { color: var(--neon-cyan); }
-
-        /* Header Navigation */
-        header { 
-            background: rgba(255, 255, 255, 0.88); 
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
-            border-bottom: 1px solid rgba(226, 232, 240, 0.85); 
-            box-shadow: 0 4px 25px rgba(15, 23, 42, 0.04);
-        }
-        .nav-container { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            max-width: 1240px; 
-            margin: 0 auto; 
-            padding: 14px 24px; 
-        }
-        
-        .logo-wrapper { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-        .brand-logo-icon { 
-            width: 44px; 
-            height: 44px; 
-            background: linear-gradient(135deg, var(--primary-dark), var(--accent)); 
-            border-radius: 12px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            color: #ffffff;
-            font-size: 19px;
-            box-shadow: 0 4px 16px var(--neon-blue-glow), 0 0 12px rgba(0, 210, 240, 0.4);
-            border: 1px solid rgba(0, 210, 240, 0.5);
-            transition: var(--transition);
-        }
-        .logo-wrapper:hover .brand-logo-icon { transform: rotate(-5deg) scale(1.05); box-shadow: 0 6px 22px rgba(0, 210, 240, 0.6); }
-
-        .logo-title { font-size: 21px; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.5px; }
-        .logo-title span { color: var(--accent); }
-        .logo-subtitle { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); }
-
-        .back-btn { 
-            text-decoration: none; 
-            color: var(--primary-dark); 
-            padding: 9px 22px; 
-            font-weight: 700; 
-            font-size: 13.5px; 
-            border-radius: 50px; 
-            background: #ffffff; 
-            border: 1px solid var(--card-border); 
-            transition: var(--transition); 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            box-shadow: var(--shadow-soft);
-        }
-        .back-btn:hover { 
-            border-color: var(--neon-cyan); 
-            color: var(--accent); 
-            transform: translateY(-2px); 
-            box-shadow: 0 8px 20px var(--neon-cyan-glow);
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseGreen 1.8s infinite;
         }
 
-        /* Hero Section */
-        .hero { 
-            padding: 80px 24px 50px; 
-            max-width: 1240px;
-            margin: 0 auto;
-            text-align: center;
-            animation: textFadeUp 0.8s ease-out forwards;
+        @keyframes pulseGreen {
+            0%, 100% { opacity: 0.7; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.2); }
         }
-        
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            background: #ffffff;
-            border: 1.5px solid var(--neon-cyan);
-            border-radius: 50px;
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 800;
-            margin-bottom: 24px;
-            box-shadow: 0 4px 20px var(--neon-cyan-glow);
-            letter-spacing: 0.5px;
-        }
-        .hero-badge i { color: var(--neon-cyan); animation: pulseGlow 2s infinite; }
 
-        .hero h1 { 
-            font-size: 48px; 
-            font-weight: 800; 
-            line-height: 1.25; 
-            margin-bottom: 20px; 
-            color: var(--primary-dark); 
-            letter-spacing: -1.5px; 
+        .hero-inner h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(36px, 5vw, 62px);
+            font-weight: 500;
+            line-height: 1.12;
+            max-width: 860px;
+            letter-spacing: -1.2px;
+            margin-bottom: 22px;
         }
 
         .typewriter-text {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--neon-cyan) 100%);
+            background: linear-gradient(90deg, #c084fc 0%, #38bdf8 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            border-right: 3px solid var(--neon-cyan);
-            padding-right: 5px;
+            border-right: 3px solid #38bdf8;
+            padding-right: 6px;
             animation: blinkCursor 0.75s infinite;
         }
 
-        .hero p { 
-            font-size: 17.5px; 
-            color: var(--text-muted); 
-            margin-bottom: 34px; 
-            max-width: 760px; 
-            margin-left: auto; 
-            margin-right: auto; 
-            font-weight: 500; 
-            line-height: 1.7;
-            animation: textFadeUp 1s ease-out forwards;
+        @keyframes blinkCursor {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #38bdf8; }
         }
 
-        /* Tech Stack Architecture Pills */
-        .tech-pills { 
-            display: flex; 
-            justify-content: center; 
-            flex-wrap: wrap; 
-            gap: 12px; 
-            max-width: 900px; 
-            margin: 0 auto; 
-            animation: textFadeUp 1.2s ease-out forwards;
+        .hero-inner p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.86);
+            max-width: 680px;
+            line-height: 1.65;
+            margin-bottom: 32px;
         }
-        .tech-tag { 
-            background: #ffffff; 
-            border: 1px solid var(--card-border); 
-            padding: 10px 22px; 
-            border-radius: 12px; 
-            font-size: 13.5px; 
-            font-weight: 700; 
-            color: var(--primary-dark); 
-            display: flex; 
-            align-items: center; 
-            gap: 9px; 
-            transition: var(--transition); 
-            box-shadow: var(--shadow-soft); 
+
+        .hero-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 24px;
+            max-width: 780px;
+        }
+
+        .hero-metrics span {
+            color: #7dd3fc;
+            font-weight: 700;
+        }
+
+        /* 3. FLOATING PILL SUB-NAV BAR */
+        .floating-subnav-wrapper {
             position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            margin-top: -32px;
+            padding: 0 16px;
+        }
+
+        .floating-subnav {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 8px 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 16px 40px rgba(7, 12, 56, 0.12);
+        }
+
+        .floating-subnav a {
+            text-decoration: none;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: all 0.25s;
+        }
+
+        .floating-subnav a:hover,
+        .floating-subnav a.active {
+            background: var(--brand-navy);
+            color: #ffffff;
+        }
+
+        /* 4. TECH STACK STRIP */
+        .stack-section {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 72px 32px 32px;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--brand-purple);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .tech-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .tech-tag {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--brand-navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s;
+        }
+
+        .tech-tag i {
+            color: var(--brand-purple);
+            font-size: 18px;
+        }
+
+        .tech-tag:hover {
+            background: #ffffff;
+            border-color: var(--brand-purple);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(106, 13, 173, 0.12);
+        }
+
+        /* 5. INTERACTIVE WEB SAMPLES (3-Column Browser Mockups) */
+        .samples-section {
+            background: var(--bg-soft);
+            padding: 96px 32px;
+            margin-top: 48px;
+        }
+
+        .samples-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            max-width: 720px;
+            margin-bottom: 52px;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(30px, 3.6vw, 44px);
+            font-weight: 500;
+            color: var(--brand-navy);
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-body);
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .portfolio-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
             overflow: hidden;
-        }
-        .tech-tag::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
-            opacity: 0;
-            transition: var(--transition);
-        }
-        .tech-tag i { color: var(--accent); font-size: 17px; transition: var(--transition); }
-        .tech-tag:hover { 
-            transform: translateY(-3px); 
-            border-color: var(--neon-cyan); 
-            box-shadow: 0 10px 25px var(--neon-cyan-glow); 
-        }
-        .tech-tag:hover::before { opacity: 1; }
-        .tech-tag:hover i { color: var(--neon-cyan); transform: scale(1.15); }
-
-        /* Showcase Web Samples Matrix Section */
-        .showcase-section { padding: 80px 24px 100px; max-width: 1240px; margin: 0 auto; }
-        .section-title { text-align: center; margin-bottom: 60px; animation: textFadeUp 0.8s ease-out; }
-        .section-title h2 { font-size: 36px; font-weight: 800; color: var(--primary-dark); margin-bottom: 12px; letter-spacing: -0.8px; }
-        .section-title p { font-size: 16px; color: var(--text-muted); font-weight: 500; }
-
-        .samples-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 28px; 
-        }
-        
-        /* Modern Mockup Browser Container Card */
-        .portfolio-card { 
-            background: #ffffff; 
-            border: 1px solid var(--card-border); 
-            border-radius: 18px; 
-            overflow: hidden; 
-            box-shadow: var(--shadow-soft); 
-            transition: var(--transition);
+            transition: transform 0.3s, box-shadow 0.3s;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            animation: textFadeUp 0.8s ease-out;
-        }
-        .portfolio-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 18px;
-            border: 1.5px solid transparent;
-            pointer-events: none;
-            transition: var(--transition);
-        }
-        .portfolio-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-hover);
-        }
-        .portfolio-card:hover::after {
-            border-color: var(--neon-cyan);
         }
 
-        /* Browser Header Simulation */
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(7, 12, 56, 0.1);
+        }
+
         .browser-top {
-            background: linear-gradient(180deg, #f8fafc, #edf2f7);
-            padding: 12px 18px;
+            background: #f8fafc;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid var(--card-border);
+            gap: 7px;
+            border-bottom: 1px solid var(--border-color);
         }
+
         .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
         .dot-r { background: #ef4444; }
         .dot-y { background: #fbbf24; }
         .dot-g { background: #10b981; }
+
         .browser-address {
             background: #ffffff;
-            border: 1px solid var(--card-border);
+            border: 1px solid var(--border-color);
             border-radius: 6px;
             flex-grow: 1;
-            margin-left: 10px;
-            padding: 4px 12px;
-            font-size: 11.5px;
+            margin-left: 8px;
+            padding: 4px 10px;
+            font-size: 11px;
             font-family: 'JetBrains Mono', monospace;
             font-weight: 600;
             color: var(--text-muted);
             display: flex;
             align-items: center;
             gap: 6px;
+            overflow: hidden;
+            white-space: nowrap;
         }
-        .browser-address i { color: #10b981; font-size: 10px; }
 
-        /* Auto Scrolling Preview Frame */
+        .browser-address i {
+            color: #10b981;
+            font-size: 10px;
+        }
+
         .card-view-frame {
             position: relative;
-            height: 220px;
+            height: 210px;
             overflow: hidden;
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: #070c38;
         }
+
         .card-view-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: top;
-            transition: transform 4.5s ease-in-out;
+            transition: transform 0.6s ease;
         }
+
         .portfolio-card:hover .card-view-frame img {
-            transform: translateY(calc(-100% + 220px));
+            transform: scale(1.06);
         }
 
-        .card-image-fallback {
-            font-size: 48px;
-            color: rgba(255, 255, 255, 0.15);
-            position: absolute;
-        }
-
-        .card-meta-details { 
-            padding: 28px 24px; 
-            background: #ffffff; 
+        .card-body {
+            padding: 28px 24px;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
             justify-content: space-between;
         }
-        .card-meta-details h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--primary-dark); transition: var(--transition); }
-        .portfolio-card:hover .card-meta-details h3 { color: var(--accent); }
-        
-        .card-meta-details p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
-        
-        .tag-pool { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
-        .mini-tag { 
-            font-size: 11px; 
+
+        .card-body h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 14.5px;
+            color: var(--text-body);
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+
+        .tag-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .mini-tag {
+            font-size: 10.5px;
             font-family: 'JetBrains Mono', monospace;
-            font-weight: 700; 
-            background: var(--bg-main); 
-            padding: 4px 10px; 
-            border-radius: 6px; 
-            color: var(--primary-dark); 
-            text-transform: uppercase; 
-            border: 1px solid var(--card-border); 
-        }
-        
-        .live-preview-link { 
-            text-decoration: none; 
-            color: var(--accent); 
-            font-weight: 700; 
-            font-size: 14px; 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            transition: var(--transition);
-            margin-top: auto;
-        }
-        .live-preview-link i { transition: var(--transition); font-size: 12px; }
-        .portfolio-card:hover .live-preview-link { gap: 12px; color: var(--neon-cyan); }
-        .portfolio-card:hover .live-preview-link i { transform: translateX(4px) rotate(-45deg); }
-
-        /* Execution Process Section */
-        .process-section { 
-            background: #ffffff; 
-            border-top: 1px solid var(--card-border); 
-            border-bottom: 1px solid var(--card-border); 
-            padding: 90px 24px; 
-            position: relative;
-        }
-        .process-container { max-width: 1240px; margin: 0 auto; }
-        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
-        
-        .process-item { 
-            background: var(--bg-main); 
-            border: 1px solid var(--card-border); 
-            border-radius: 16px; 
-            padding: 32px 24px; 
-            text-align: left; 
-            transition: var(--transition); 
-            position: relative;
-            overflow: hidden;
-        }
-        .process-item::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--neon-cyan));
-            opacity: 0;
-            transition: var(--transition);
-        }
-        .process-item:hover { 
-            background: #ffffff; 
-            border-color: var(--neon-cyan); 
-            transform: translateY(-6px); 
-            box-shadow: 0 15px 35px var(--neon-cyan-glow); 
-        }
-        .process-item:hover::before { opacity: 1; }
-        
-        .process-badge-icon { 
-            width: 52px; 
-            height: 52px; 
-            background: #ffffff; 
-            border: 1.5px solid var(--card-border); 
-            border-radius: 14px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 20px; 
-            color: var(--accent); 
-            box-shadow: 0 4px 14px rgba(0,0,0,0.04); 
-            margin-bottom: 20px; 
-            transition: var(--transition); 
-        }
-        .process-item:hover .process-badge-icon {
-            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
-            color: var(--neon-cyan);
-            border-color: var(--neon-cyan);
-            transform: scale(1.1) rotate(-5deg);
-            box-shadow: 0 0 18px var(--neon-cyan-glow);
+            font-weight: 700;
+            background: var(--bg-light-tint);
+            color: var(--brand-purple);
+            padding: 4px 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(106, 13, 173, 0.2);
+            text-transform: uppercase;
         }
 
-        .process-item h4 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--primary-dark); }
-        .process-item p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
-
-        /* High Conversion CTA Section */
-        .cta-section { padding: 90px 24px; max-width: 1240px; margin: 0 auto; }
-        .cta-card-container { 
-            background: #ffffff; 
-            padding: 60px 40px; 
-            border-radius: 28px; 
-            border: 1px solid rgba(0, 210, 240, 0.4); 
-            box-shadow: 0 25px 60px -15px rgba(11, 19, 41, 0.1), 0 0 35px var(--neon-cyan-glow);
-            position: relative;
-            overflow: hidden;
-            text-align: center;
-        }
-
-        .cta-card-container::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 5px;
-            background: linear-gradient(90deg, var(--primary-dark), var(--accent), var(--neon-cyan));
-        }
-
-        .cta-card-container h3 { font-size: 34px; font-weight: 800; color: var(--primary-dark); margin-bottom: 14px; letter-spacing: -0.5px; }
-        .cta-card-container p { font-size: 16.5px; color: var(--text-muted); max-width: 650px; margin: 0 auto 34px; font-weight: 500; }
-
-        .btn-cta-action {
+        .live-preview-link {
+            text-decoration: none;
+            color: var(--brand-navy);
+            font-weight: 700;
+            font-size: 14px;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s;
+        }
+
+        .live-preview-link i {
+            color: var(--brand-cyan);
+            font-size: 12px;
+        }
+
+        .portfolio-card:hover .live-preview-link {
+            color: var(--brand-purple);
             gap: 12px;
-            padding: 16px 42px;
-            border-radius: 50px;
-            font-size: 16px;
+        }
+
+        /* 6. WATERMARK + 4-STEP DEVELOPMENT PROCESS */
+        .process-section {
+            padding: 96px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watermark-heading {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(64px, 13vw, 165px);
             font-weight: 700;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--accent) 100%);
+            color: rgba(7, 12, 56, 0.04);
+            line-height: 0.9;
+            text-align: center;
+            margin-bottom: -24px;
+            user-select: none;
+            letter-spacing: -4px;
+        }
+
+        .process-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .process-item {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .process-item:hover {
+            border-color: var(--brand-purple);
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(106, 13, 173, 0.1);
+        }
+
+        .process-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        .process-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--brand-navy);
+            margin-bottom: 10px;
+        }
+
+        .process-item p {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        /* 7. FULL-WIDTH ACCENT CTA BANNER */
+        .cta-banner {
+            background: var(--brand-gradient);
             color: #ffffff;
+            padding: 72px 32px;
+        }
+
+        .cta-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .cta-inner h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(26px, 3.2vw, 40px);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .cta-inner p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+        }
+
+        .btn-banner-white {
+            background: #ffffff;
+            color: var(--brand-navy);
+            padding: 15px 34px;
+            border-radius: 50px;
             text-decoration: none;
-            transition: var(--transition);
-            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 0 20px var(--neon-cyan-glow);
-            border: 1px solid rgba(0, 210, 240, 0.5);
-        }
-        .btn-cta-action:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px -5px rgba(37, 99, 235, 0.5), 0 0 30px var(--neon-cyan);
-            border-color: var(--neon-cyan);
+            font-size: 15px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.25s;
         }
 
-        footer { 
-            background: var(--primary-dark); 
-            color: #94a3b8; 
-            text-align: center; 
-            padding: 36px 24px; 
-            font-size: 14px; 
-            border-top: 1px solid rgba(0, 210, 240, 0.25);
+        .btn-banner-white:hover {
+            transform: translateY(-2px);
         }
 
-        /* TEXT ANIMATION KEYFRAMES */
-        @keyframes textFadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* 8. EDITORIAL FOOTER */
+        footer {
+            background: #ffffff;
+            padding: 56px 32px 32px;
+            max-width: 1360px;
+            margin: 0 auto;
         }
-        @keyframes blinkCursor {
-            0%, 100% { border-color: transparent; }
-            50% { border-color: var(--neon-cyan); }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-color);
         }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px var(--neon-cyan)); }
-            50% { opacity: 0.5; filter: drop-shadow(0 0 8px var(--neon-cyan)); }
+
+        .footer-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--brand-navy);
         }
-        @keyframes pulseCyan {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 240, 0.7); }
-            70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(0, 210, 240, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 210, 240, 0); }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
         }
 
         @media (max-width: 1024px) {
-            .samples-grid { grid-template-columns: repeat(2, 1fr); }
-            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .samples-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 640px) {
-            .telemetry-meta { display: none; }
-            .hero h1 { font-size: 34px; }
-            .samples-grid { grid-template-columns: 1fr; }
+            .brand-logo-img { height: 48px; }
+            .nav-cta-pill { display: none; }
+            .samples-grid,
             .process-grid { grid-template-columns: 1fr; }
-            .cta-card-container { padding: 36px 20px; }
-            .cta-card-container h3 { font-size: 24px; }
-            .btn-cta-action { width: 100%; }
+            .hero-section { padding: 72px 24px 100px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- High-Tech Background Mesh & Floating Glow Orbs -->
-    <div class="page-bg-mesh"></div>
-    <div class="ambient-glow-orb orb-1"></div>
-    <div class="ambient-glow-orb orb-2"></div>
-
-    <!-- Live Telemetry Bar -->
-    <div class="system-telemetry-bar">
-        <div class="telemetry-live">
-            <span class="live-dot"></span> DEV GATEWAY: 100% DEPLOYED & OPERATIONAL
-        </div>
-        <div class="telemetry-meta">
-            <div>STACK: <span>NEXT-GEN HYBRID</span></div>
-            <div>UPTIME: <span>99.98%</span></div>
-            <div>AVG LOAD SPEED: <span>&lt; 0.8s</span></div>
-        </div>
-    </div>
-
-    <!-- Header Navigation -->
+    <!-- 1. CLEAN STICKY HEADER WITH LOGO ONLY -->
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo-wrapper">
-                <div class="brand-logo-icon">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <div>
-                    <div class="logo-title">RN <span>Web Studio</span></div>
-                    <div class="logo-subtitle">Web Engineering Division</div>
-                </div>
+                <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" class="brand-logo-img">
             </a>
-            
-            <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Site</a>
+                <a href="index.html#contact" class="nav-cta-pill">Kickstart Project Now</a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">
-            <i class="fa-solid fa-laptop-code"></i> Next-Gen Web Architecture
+    <!-- 2. FULL-WIDTH ENTERPRISE HERO -->
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">
+                <span class="live-dot"></span>
+                DEV GATEWAY: 100% DEPLOYED &amp; OPERATIONAL
+            </div>
+            <h1>We Build Websites That <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
+            <p>High-speed performance architecture seamlessly integrated with luminous custom UI layouts to upscale your digital business footprint and boost conversions.</p>
+            <div class="hero-metrics">
+                <div>STACK: <span>NEXT-GEN HYBRID</span></div>
+                <div>UPTIME: <span>99.98%</span></div>
+                <div>AVG LOAD SPEED: <span>&lt; 0.8s</span></div>
+            </div>
         </div>
-        <h1>We Build Websites That <br><span class="typewriter-text" id="typewriterTarget"></span></h1>
-        <p>High-speed performance architecture seamlessly integrated with luminous custom UI layouts to upscale your digital business footprint and boost conversions.</p>
-        
+    </section>
+
+    <!-- 3. FLOATING PILL SUB-NAV -->
+    <div class="floating-subnav-wrapper">
+        <nav class="floating-subnav">
+            <a href="#stack" class="active">Tech Stack</a>
+            <a href="#samples">Web Samples</a>
+            <a href="#process">Development Process</a>
+            <a href="index.html#contact">Start a Project</a>
+        </nav>
+    </div>
+
+    <!-- 4. TECH STACK PILLS -->
+    <section id="stack" class="stack-section">
+        <div class="eyebrow">// ENGINEERING ARCHITECTURE</div>
         <div class="tech-pills">
             <div class="tech-tag"><i class="fa-brands fa-react"></i> React JS</div>
             <div class="tech-tag"><i class="fa-brands fa-node-js"></i> Node.js</div>
-            <div class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5 & CSS3</div>
+            <div class="tech-tag"><i class="fa-brands fa-html5"></i> HTML5 &amp; CSS3</div>
             <div class="tech-tag"><i class="fa-solid fa-bolt"></i> Next.js Ecosystem</div>
             <div class="tech-tag"><i class="fa-solid fa-cloud"></i> AWS / Cloud Deploy</div>
         </div>
     </section>
 
-    <!-- Showcase Web Samples Matrix Section -->
-    <section class="showcase-section">
-        <div class="section-title">
-            <h2>Interactive Web Samples</h2>
-            <p>Niche high-end business samples. Hover over the cards to view full live scrollable previews.</p>
-        </div>
-
-        <div class="samples-grid">
-            <!-- Sample 1 -->
-            <div class="portfolio-card">
-                <div class="browser-top">
-                    <span class="dot dot-r"></span>
-                    <span class="dot dot-y"></span>
-                    <span class="dot dot-g"></span>
-                    <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://retailtech-engine.rnweb.io</div>
-                </div>
-                <div class="card-view-frame">
-                    <i class="fa-solid fa-cart-shopping card-image-fallback"></i>
-                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="E-Commerce Sample Portfolio">
-                </div>
-                <div class="card-meta-details">
-                    <div>
-                        <h3>E-Commerce Engine V3</h3>
-                        <p>Modern e-commerce platform featuring integrated product modules, fast micro-interactions, and instant secure payment gateway setups.</p>
-                        <div class="tag-pool">
-                            <span class="mini-tag">React.js</span>
-                            <span class="mini-tag">Tailwind CSS</span>
-                            <span class="mini-tag">REST APIs</span>
-                        </div>
-                    </div>
-                    <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
+    <!-- 5. INTERACTIVE WEB SAMPLES -->
+    <section id="samples" class="samples-section">
+        <div class="samples-inner">
+            <div class="section-header">
+                <div class="eyebrow">// INTERACTIVE WEB SAMPLES</div>
+                <h2>Modern web architectures built to perform</h2>
+                <p>Niche high-end business samples engineered for speed, responsiveness, and seamless conversions.</p>
             </div>
 
-            <!-- Sample 2 -->
-            <div class="portfolio-card">
-                <div class="browser-top">
-                    <span class="dot dot-r"></span>
-                    <span class="dot dot-y"></span>
-                    <span class="dot dot-g"></span>
-                    <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://finanalytics-saas.rnweb.io</div>
-                </div>
-                <div class="card-view-frame">
-                    <i class="fa-solid fa-chart-line card-image-fallback"></i>
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="SaaS Analytical Dashboard Sample Portfolio">
-                </div>
-                <div class="card-meta-details">
-                    <div>
-                        <h3>SaaS Analytical Matrix</h3>
-                        <p>Ultra-responsive metrics dashboard built for smart business tracking, quick sorting grids, visual report generation, and live filtering.</p>
-                        <div class="tag-pool">
-                            <span class="mini-tag">Next.js</span>
-                            <span class="mini-tag">Chart.js</span>
-                            <span class="mini-tag">Firebase</span>
-                        </div>
+            <div class="samples-grid">
+                <!-- Sample 1 -->
+                <div class="portfolio-card">
+                    <div class="browser-top">
+                        <span class="dot dot-r"></span>
+                        <span class="dot dot-y"></span>
+                        <span class="dot dot-g"></span>
+                        <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://retailtech-engine.rnweb.io</div>
                     </div>
-                    <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <div class="card-view-frame">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="E-Commerce Sample Portfolio">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>E-Commerce Engine V3</h3>
+                            <p>Modern e-commerce platform featuring integrated product modules, fast micro-interactions, and instant secure payment gateway setups.</p>
+                            <div class="tag-pool">
+                                <span class="mini-tag">React.js</span>
+                                <span class="mini-tag">Tailwind CSS</span>
+                                <span class="mini-tag">REST APIs</span>
+                            </div>
+                        </div>
+                        <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Sample 3 -->
-            <div class="portfolio-card">
-                <div class="browser-top">
-                    <span class="dot dot-r"></span>
-                    <span class="dot dot-y"></span>
-                    <span class="dot dot-g"></span>
-                    <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://luxuryestate-portal.rnweb.io</div>
-                </div>
-                <div class="card-view-frame">
-                    <i class="fa-solid fa-building-user card-image-fallback"></i>
-                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop" alt="Corporate Agency Portal Sample Portfolio">
-                </div>
-                <div class="card-meta-details">
-                    <div>
-                        <h3>Premium Corporate Portal</h3>
-                        <p>Immersive business landing page tailored for dynamic product showcases, featuring clean scroll layouts and automated lead capture modules.</p>
-                        <div class="tag-pool">
-                            <span class="mini-tag">HTML5 Expert</span>
-                            <span class="mini-tag">CSS Grid</span>
-                            <span class="mini-tag">UI/UX Design</span>
-                        </div>
+                <!-- Sample 2 -->
+                <div class="portfolio-card">
+                    <div class="browser-top">
+                        <span class="dot dot-r"></span>
+                        <span class="dot dot-y"></span>
+                        <span class="dot dot-g"></span>
+                        <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://finanalytics-saas.rnweb.io</div>
                     </div>
-                    <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <div class="card-view-frame">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="SaaS Analytical Dashboard Sample Portfolio">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>SaaS Analytical Matrix</h3>
+                            <p>Ultra-responsive metrics dashboard built for smart business tracking, quick sorting grids, visual report generation, and live filtering.</p>
+                            <div class="tag-pool">
+                                <span class="mini-tag">Next.js</span>
+                                <span class="mini-tag">Chart.js</span>
+                                <span class="mini-tag">Firebase</span>
+                            </div>
+                        </div>
+                        <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- Sample 3 -->
+                <div class="portfolio-card">
+                    <div class="browser-top">
+                        <span class="dot dot-r"></span>
+                        <span class="dot dot-y"></span>
+                        <span class="dot dot-g"></span>
+                        <div class="browser-address"><i class="fa-solid fa-shield-halved"></i> https://luxuryestate-portal.rnweb.io</div>
+                    </div>
+                    <div class="card-view-frame">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop" alt="Corporate Agency Portal Sample Portfolio">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Premium Corporate Portal</h3>
+                            <p>Immersive business landing page tailored for dynamic product showcases, featuring clean scroll layouts and automated lead capture modules.</p>
+                            <div class="tag-pool">
+                                <span class="mini-tag">HTML5 Expert</span>
+                                <span class="mini-tag">CSS Grid</span>
+                                <span class="mini-tag">UI/UX Design</span>
+                            </div>
+                        </div>
+                        <a href="index.html#contact" class="live-preview-link">Launch Custom Setup <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Execution Process Framework -->
-    <section class="process-section">
-        <div class="process-container">
-            <div class="section-title">
+    <!-- 6. WATERMARK + 4-STEP DEVELOPMENT PROCESS -->
+    <section id="process" class="process-section">
+        <div class="watermark-heading">Web Studio</div>
+        <div class="process-inner">
+            <div class="section-header" style="margin-bottom: 24px;">
                 <h2>Our Development Process</h2>
                 <p>How we build, design, and deploy your custom digital architecture in 4 structured steps.</p>
             </div>
-            
+
             <div class="process-grid">
-                <!-- Step 1 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-compass-drafting"></i></div>
-                    <h4>1. Wireframing & UI/UX</h4>
+                    <div class="process-num">01</div>
+                    <h4>Wireframing &amp; UI/UX</h4>
                     <p>We craft intuitive, brand-aligned visual wireframes and responsive layouts optimized for user experience.</p>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-code"></i></div>
-                    <h4>2. Frontend & Backend</h4>
+                    <div class="process-num">02</div>
+                    <h4>Frontend &amp; Backend</h4>
                     <p>Our engineering team writes clean, modular, and high-speed code using modern web frameworks.</p>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-gauge-high"></i></div>
-                    <h4>3. Speed & SEO Testing</h4>
+                    <div class="process-num">03</div>
+                    <h4>Speed &amp; SEO Testing</h4>
                     <p>We audit page load speeds, mobile responsiveness, accessibility, and on-page SEO parameters.</p>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="process-item">
-                    <div class="process-badge-icon"><i class="fa-solid fa-rocket"></i></div>
-                    <h4>4. Cloud Deployment</h4>
+                    <div class="process-num">04</div>
+                    <h4>Cloud Deployment</h4>
                     <p>Your platform is deployed live on secure cloud servers with SSL security certificates and instant domain sync.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- High Conversion Call To Action -->
-    <section class="cta-section">
-        <div class="cta-card-container">
-            <h3>Have A Custom Digital Project In Mind?</h3>
-            <p>Our web engineering studio can turn your custom ideas into a lightning-fast live website within 7 working days.</p>
-            <a href="index.html#contact" class="btn-cta-action">
+    <!-- 7. HIGH CONVERSION CTA BANNER -->
+    <section class="cta-banner">
+        <div class="cta-inner">
+            <div>
+                <h3>Have A Custom Digital Project In Mind?</h3>
+                <p>Our web engineering studio can turn your custom ideas into a lightning-fast live website within 7 working days.</p>
+            </div>
+            <a href="index.html#contact" class="btn-banner-white">
                 Kickstart Project Now <i class="fa-solid fa-rocket"></i>
             </a>
         </div>
     </section>
 
+    <!-- 8. FOOTER -->
     <footer>
-        <p>&copy; 2026 RN Consultancy | Web Studio Department. All Technology Rights Reserved.</p>
-        <p style="margin-top: 4px; font-size: 12px; opacity: 0.8;">Designed & Developed by Hitesh Kolhe (RN Consultancy)</p>
+        <div class="footer-top">
+            <img src="IMG_0569_2.PNG" alt="RN Consultancy Logo" style="height: 54px; width: auto;">
+            <div class="footer-tagline">Consult • Comply • Innovate</div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 RN Consultancy | Web Studio Department. All Technology Rights Reserved.</span>
+            <span>Designed &amp; Developed by Hitesh Kolhe (RN Consultancy)</span>
+        </div>
     </footer>
 
     <script>
-        // TYPEWRITER ANIMATION LOGIC
+        // Typewriter Animation
         const animatedWords = ["Convert Visitors Into Clients", "Grow Your Local Business", "Load In Under 1 Second"];
         let wordIdx = 0, charIdx = 0, isDeletingWord = false;
         const targetElement = document.getElementById("typewriterTarget");
 
         function typeLoop() {
+            if (!targetElement) return;
             const currentWord = animatedWords[wordIdx];
             if (isDeletingWord) {
                 targetElement.textContent = currentWord.substring(0, charIdx - 1);
@@ -792,19 +892,25 @@
             }
 
             let typeSpeed = isDeletingWord ? 40 : 80;
-
             if (!isDeletingWord && charIdx === currentWord.length) {
-                typeSpeed = 1800; 
+                typeSpeed = 1800;
                 isDeletingWord = true;
             } else if (isDeletingWord && charIdx === 0) {
                 isDeletingWord = false;
                 wordIdx = (wordIdx + 1) % animatedWords.length;
-                typeSpeed = 400; 
+                typeSpeed = 400;
             }
-
             setTimeout(typeLoop, typeSpeed);
         }
         document.addEventListener("DOMContentLoaded", typeLoop);
+
+        // Floating subnav active state
+        document.querySelectorAll('.floating-subnav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.floating-subnav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
     </script>
 </body>
 </html>
